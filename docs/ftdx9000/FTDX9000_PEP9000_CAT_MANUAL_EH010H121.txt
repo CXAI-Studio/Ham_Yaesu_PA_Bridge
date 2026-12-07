@@ -1,0 +1,2212 @@
+     CAT (COMPUTER AIDED TRANSCEIVER) OPERATION
+
+         FT DX 9000 SERIES
+
+                CAT OPERATION
+
+                 REFERENCE BOOK
+
+FT DX 9000 SERIES CAT OPERATION REFERENCE
+CAT (COMPUTER AIDED TRANSCEIVER) OPERATION
+
+               OVERVIEW                                                   CAT JACK
+
+The CAT (Computer Aided Transceiver) System in the               PIN NO.     PIN NAME    I/O                   FUNCTION
+FT DX 9000 series provides control of frequency, VFO,              c            N/A       ---                       ---
+memory, and other settings such as dual-channel memo-              d                   Output
+ries and diversity reception using an external personal            e      SERIAL OUT    Input  Outputs the Serial Data from the
+computer. This allows multiple control operations to be            f       SERIAL IN      ---  transceiver to the computer.
+fully automated as single mouse clicks or keystroke op-            g            N/A       ---  Inputs the Serial Data from the
+erations on the computer keyboard.                                 h           GND        ---  computer to the transceiver.
+                                                                   i            N/A     Input
+The FT DX 9000 series has a built-in level converter, al-                      RTS                                  ---
+lowing direct connection from the rear-panel CAT jack to           j                   Output              Signal Ground
+the serial port of your computer without the need of any                       CTS
+external boxes. You will need a serial cable for connec-           k                      ---                       ---
+tion to the RS-232C (serial or COM port) connector on                           N/A            When the computer is not ready
+your computer. Purchase a standard serial cable (not the                                       to receive data, this port goes to
+so-called "null modem" type), ensuring it has the correct                                      "L" for inhibit the transmit data
+gender and number of pins (some serial COM port con-                                           from the transceiver.
+nectors use a 9-pin rather than 25-pin configuration). If                                      When the transceiver is not ready
+your computer uses a custom connector, you may have to                                         to receive data, this port goes to
+construct the cable. In this case, refer to the technical docu-                                "L" for inhibit the transmit data
+mentation supplied with your computer for correct data                                         from the computer.
+connection.
+                                                                                                                    ---
+Vertex Standard does not produce CAT System operating
+software due to the wide variety of personal computers
+and operating systems in use today. However, the infor-
+mation provided in this chapter explains the serial data
+structure and opcodes used by the CAT system. This in-
+formation, along with the short programming examples,
+is intended to help you start writing programs on your
+own. As you become more familiar with CAT operation,
+you can customize programs later on for your operating
+needs and discover the true operating potential of this sys-
+tem.
+
+                                                                          COM 1
+
+        CAT
+
+Page 1       RS-232C "Straght" Cable
+
+              FT DX 9000 SERIES CAT OPERATION REFERENCE
+CAT (COMPUTER AIDED TRANSCEIVER) OPERATION
+
+                    CONTROL COMMAND
+
+A computer control command is composed of an alpha-          Parameters
+betical command, various parameters, and the terminator
+that signals the end of the control command.                 Parameters are used to specify information necessary to
+                                                             implement the desired command.
+
+Example: Set the main band (VFO-A) frequency to              The parameters to be used for each command are prede-
+14.250000 MHz.                                               termined. The number of digits assigned to each param-
+                                                             eter is also predetermined. Refer to the "Control Com-
+FA       14250000   ;                                        mand List" and the "Control Command Tables" to con-
+ K             K    K                                        figure the appropriate parameters.
+                    Terminator
+Command  Parameter                                           When configuring parameters, be careful not to make the
+                                                             following mistakes.
+There is three for the FT DX 9000 Command as shown
+below:                                                       For example, when correct parameter is "IS0+1000" (IF
+                                                             SHIFT):
+Set command: Set a particular condition
+                                        (to the FT DX 9000)      IS01000;
+                                                                     Not enough parameters specified (No direction (+)
+Read command: Reads an answer                                        given for the IF shift)
+                                    (from the FT DX 9000)
+                                                                 IS0+100;
+Answer command: Transmits a condition                                Not enough digits (Only three frequency digits
+                                    (from the FT DX 9000)            given)
+
+For example, note the following in the case of the FA com-       IS0_+_1000;
+mand (Set the main band (VFO-A) frequency):                          Unnecessary characters between parameters
+
+ To set the main band (VFO-A) frequency to 14.250000             IS0+10000;
+    MHz, the following command is sent from the com-                 Too many digits (Five frequency digits given)
+    puter to the transceiver:
+        "FA14250000;" (Set command)                          Note: If a particular parameter is not applicable to the FT
+                                                             DX 9000, the parameter digits should be filled using any
+ To read the main band (VFO-A) frequency, the fol-           character except the ASCII control codes (00 to 1Fh) and
+    lowing command is sent from the computer to the trans-   the terminator (;).
+    ceiver:
+        "FA;" (Read command)                                 Terminator
+
+ When the Read command above has been sent, the              To signal the end of a command, it is necessary to use a
+    following command is returned to the computer:           semicolon (;). The digit where this special character must
+        "FA14250000;" (Answer command)                       appear differs depending on the command used.
+
+Alphabetical Commands
+
+A command consists of 2 alphabetical characters.
+
+You may use either lower or upper case characters. The
+commands available for this transceiver are listed in the
+"PC Control Command Tables" on the following pages.
+
+FT DX 9000 SERIES CAT OPERATION REFERENCE                    Page 2
+CAT (COMPUTER AIDED TRANSCEIVER) OPERATION
+
+                                     CONTROL COMMAND LIST
+
+COMMAND                    FUNCTION  SET READ ANS. AI COMMAND  FUNCTION    SET READ ANS. AI
+  AB     VFO-A TO VFO-B                                                     OXXX
+  AC     ANTENNA TUNER CONTROL       O X X X MK MODE KEY                    OOOO
+  AG     AF GAIN                                                            XOOX
+  AI     AUTO INFORMATION            O O O O ML MONITOR LEVEL               OOOO
+  AL     AF LIMITER                                                         OXXX
+  AM     VFO-A TO MEMORY CHANNEL     O O O O MR MEMORY READ                 OOOO
+  AN     ANTENNA NUMBER                                                     OOOO
+  BA     VFO-B TO VFO-A              O O O X MS METER SW                    OOOO
+  BC     AUTO NOTCH                                                         OOOO
+  BD     BAND DOWN                   O O O O MW MEMORY WRITE                OOOO
+  BI     BREAK-IN                                                           XOOX
+  BP     MANUAL NOTCH                O X X X MX MOX SET                     OOOO
+  BS     BAND SELECT                                                        OOOO
+  BU     BAND UP                     O O O O NA NARROW                      OOOX
+  BY     BUSY                                                               OOOO
+  CA     CLASS-A                     O X X X NB NOISE BLANKER               OOOO
+  CH     CHANNEL UP/DOWN                                                    OOOO
+  CM     ACM                         O O O O NL NOISE BLANKER LEVEL         OOOX
+  CN     CTCSS NUMBER                                                       OXXX
+  CO     CONTOUR                     O X X X NR NOISE REDUCTION             OXXX
+  CS     CW SPOT                                                            OXXX
+  CT     CTCSS                       O O O O OI OPPOSITE BAND INFORMATION   OOOO
+  DA     DIMMER                                                             OXXX
+  DN     DOWN                        O O O O OS OFFSET (REPEATER SHIFT)     OXXX
+  DP     DISPLAY                                                            OOOO
+  DS     DIMMER SWITCH               O X X X PA PRE-AMP (IPO)               OOOO
+  ED     ENCORDER DOWN                                                      XOOO
+  EK     ENT KEY                     O X X X PB PLAY BACK                   OOOO
+  EU     ENCORDER UP                                                        XOOO
+  EX     MENU                        X O O O PC POWER CONTROL               OOOX
+  FA     FREQUENCY VFO-A                                                    XOOO
+  FB     FREQUENCY VFO-B             O O O O PL SPEECH PROCESSOR LEVEL      OOOO
+  FK     FUNCTION KEY                                                       OXXX
+  FR     FUNCTION RX                 O X X X PR SPEECH PROCESSOR            OOOO
+  FS     FAST STEP                                                          OOOO
+  FT     FUNCTION TX                 O O O O PS POWER SWITH                 OOOO
+  GT     AGC FUNCTION                                                       OOOO
+  ID     IDENTIFICATION              O O O O QI QMB STORE                   XOOO
+  IF     INFORMATION                                                        OOOO
+  IS     IF-SHIFT                    O O O O QR QMB RECALL                  OXXX
+  KC     KEY COMMAND                                                        OOOO
+  KM     KEYER MEMORY                O O O O QS QUICK SPLIT                 OOOO
+  KP     KEY PITCH                                                          XOOO
+  KR     KEYER                       O O O O RA RF ATTENUATOR               OXXX
+  KS     KEY SPEED                                                          OOOO
+  KY     CW KEYING                   O O O X RC CLAR CLEAR                  OOOO
+  LK     LOCK                                                               OOOO
+  LM     LOAD MESSEGE                O X X X RD CLAR DOWN                   OXXX
+  MA     MEMORY CHANNEL TO VFO-A                                            OOOO
+  MC     MEMORY CHANNEL              O O O O RF ROOFING FILTER              OOOO
+  MD     MODE                                                               OOOO
+  MG     MIC GAIN                    O O O O RG RF GAIN
+
+                                     O X X X RI RADIO INFORMATION
+
+                                     O X X X RL NOISE REDUCTION LEVEL
+
+                                     O X X X RM READ METER
+
+                                     O O O O RO ROTATOR
+
+                                     O O O O RS RADIO STATUS
+
+                                     O O O O RT CLAR
+
+                                     O X X X RU CLAR UP
+
+                                     O O O O SC SCAN
+
+                                     O O O O SD SEMI BREAK-IN DELAY TIME
+
+                                     O O O O SF SUB-DIAL FUNCTION
+
+                                     O O O O SH WIDTH
+
+                                     X O O X SM S METER
+
+                                     X O O O SQ SQUELCH LEVEL
+
+                                     O O O O SV SWAP VFO
+
+                                     O O O O TS TXW
+
+                                     O O O X TX TX SET
+
+                                     O O O O UL UNLOCK
+
+                                     O O O O UP UP
+
+                                     O O O O VD VOX DELAY TIME
+
+                                     O X X X VF VRF FILTER
+
+                                     O O O O VG VOX GAIN
+
+                                     O O O X VM [V/M] KEY FUNCTION
+
+                                     O X X X VS VFO SELECT
+
+                                     O O O X VX VOX
+
+                                     O O O O XT TX CLAR
+
+                                     OOOO
+
+Page 3                               FT DX 9000 SERIES CAT OPERATION REFERENCE
+      CAT (COMPUTER AIDED TRANSCEIVER) OPERATION
+
+AB                         CONTROL COMMAND TABLES
+Set
+      VFO-A TO VFO-B
+Read
+       1 2 3 4 5 6 7 8 9 10
+
+       AB ;
+
+       1 2 3 4 5 6 7 8 9 10
+
+Answer 1 2 3 4 5 6 7 8 9 10
+
+AC    ANTENNA TUNER CONTROL
+
+Set   12345678                 9 10 P1 0: Fixed          P3 0: Tuner "OFF"
+                                            P2 0: Fixed        1: Tuner "ON"
+      A C P1 P2 P3 ;                                           2: Tuning Start
+                               9 10
+Read  12345678
+                               9 10
+      AC ;
+
+Answer 1 2 3 4 5 6 7 8
+
+      A C P1 P2 P3 ;
+
+AG    AF GAIN
+
+Set   12345678                 9 10 P1 0: Main (VFO-A) Band Receiver
+                                                  1: Sub (VFO-B) Band Receiver
+      A G P1 P2 P2 P2 ;
+                               9 10 P2 000 - 255
+Read  12345678
+                               9 10
+      A G P1 ;
+
+Answer 1 2 3 4 5 6 7 8
+
+      A G P1 P2 P2 P2 ;
+
+AI    AUTO INFORMATION
+
+Set   12345678                 9 10 P1 0: Auto Information "OFF"
+                                                  1: Auto Information "ON"
+      A I P1 ;
+                               9 10 This parameter is set to "0" (OFF) automatically when the transceiver is turned "OFF."
+Read  12345678
+                               9 10
+      AI ;
+
+Answer 1 2 3 4 5 6 7 8
+
+      A I P1 ;
+
+AL    AF LIMITER
+
+Set   12345678                 9 10 P1 0: Main (VFO-A) Band Receiver
+                                                  1: Sub (VFO-B) Band Receiver
+      A L P1 P2 ;
+                               9 10 P2 0: AF Limiter "OFF"
+Read  12345678                                    1: AF Limiter "ON"
+
+      A L P1 ;                 9 10
+
+Answer 1 2 3 4 5 6 7 8
+
+      A L P1 P2 ;
+
+AM    VFO-A TO MEMORY CHANNEL  9 10
+Set                            9 10
+       12345678                9 10
+Read
+       AM ;
+
+       12345678
+
+Answer 1 2 3 4 5 6 7 8
+
+AN    ANTENNA NUMBER
+
+Set   1 2 3 4 5 6 7 8 9 10 P1 0: Main (VFO-A) Band P2 1: ANT "1" P3 1: ANT "1" P4 0: ANT "RX" "OFF"
+
+      A N P1 P2 ;                    1: Sub (VFO-B) Band  2: ANT "2"            2: ANT "2"  1: ANT "RX" "ON"
+                                                          3: ANT "3"            3: ANT "3"
+Read  1 2 3 4 5 6 7 8 9 10                                4: ANT "4"            4: ANT "4"
+                                                          5: ANT "RX"
+      A N P1 ;
+
+Answer 1 2 3 4 5 6 7 8 9 10
+
+      A N P1 P3 P4 ;
+
+BA    VFO-B TO VFO-A
+Set
+       1 2 3 4 5 6 7 8 9 10
+Read
+       BA ;
+
+       1 2 3 4 5 6 7 8 9 10
+
+Answer 1 2 3 4 5 6 7 8 9 10
+
+BC    AUTO NOTCH
+Set
+      1 2 3 4 5 6 7 8 9 10 P1 0: Main (VFO-A) Band Receiver
+Read
+      B C P1 P2 ;                    1: Sub (VFO-B) Band Receiver
+
+      1 2 3 4 5 6 7 8 9 10 P2 0: Auto Notch "OFF"
+
+      B C P1 ;                       1: Auto Notch "ON"
+
+Answer 1 2 3 4 5 6 7 8 9 10
+
+      B C P1 P2 ;
+
+FT DX 9000 SERIES CAT OPERATION REFERENCE                                                   Page 4
+CAT (COMPUTER AIDED TRANSCEIVER) OPERATION
+
+                           CONTROL COMMAND TABLES
+
+BD      BAND DOWN
+Set
+        1 2 3 4 5 6 7 8 9 10 P1 0: Main (VFO-A) Band
+Read
+        B D P1 ;                    1: Sub (VFO-B) Band
+
+        1 2 3 4 5 6 7 8 9 10
+
+Answer 1 2 3 4 5 6 7 8 9 10
+
+BI      BREAK-IN
+
+Set     12345678              9 10 P1 0: Break-in "OFF"
+                                                 1: Break-in "ON"
+        B I P1 ;
+                              9 10
+Read    12345678
+                              9 10
+        BI ;
+
+Answer 1 2 3 4 5 6 7 8
+
+        B I P1 ;
+
+BP      MANUAL NOTCH
+
+Set     12345678              9 10 P1 0: Main (VFO-A) Band Receiver P3 When P2=0
+
+        B P P1 P2 P3 P3 P3 ;        1: Sub (VFO-B) Band Receiver                                                       000: OFF
+
+Read    12345678              9 10 P2 0: Manual NOTCH "ON/OFF"                                                            001: ON
+                                                 1: Manual NOTCH LEVEL                                                 When P2=1
+        B P P1 P2 ;
+                                                                                                                          001 - 400 (NOTCH Frequency: x 10 Hz )
+
+Answer 1 2 3 4 5 6 7 8        9 10
+
+        B P P1 P2 P3 P3 P3 ;
+
+BS      BAND SELECT           9 10 P1 00: 1.8 MHz 06: 18 MHz
+Set
+          12345678                  01: 3.5 MHz 07: 21 MHz
+Read
+         B S P1 P1 ;          9 10  02: 5 MHz      08: 24.5 MHz
+                                    03: 7 MHz      09: 28 MHz
+          12345678
+
+                                    04: 10 MHz 10: 50 MHz
+
+Answer 1 2 3 4 5 6 7 8        9 10  05: 14 MHz 11: GEN
+
+BU      BAND UP
+Set
+        1 2 3 4 5 6 7 8 9 10 P1 0: Main (VFO-A) Band
+Read
+        B U P1 ;                    1: Sub (VFO-B) Band
+
+        1 2 3 4 5 6 7 8 9 10
+
+Answer 1 2 3 4 5 6 7 8 9 10
+
+BY      BUSY
+Set
+         1 2 3 4 5 6 7 8 9 10 P1 0: Main (VFO-A) Band BUSY "OFF"
+Read                                                                                   1: Main (VFO-A) Band BUSY "ON"
+
+         1 2 3 4 5 6 7 8 9 10 P2 0: Sub (VFO-B) Band BUSY "OFF"
+                                                                                       1: Sub (VFO-B) Band BUSY "ON"
+
+         BY ;
+
+Answer 1 2 3 4 5 6 7 8 9 10
+
+        B Y P1 P2 ;
+
+CA      CLASS-A
+
+Set     1 2 3 4 5 6 7 8 9 10 P1 0: CLASS-A Operation "ON" and "OFF"
+
+        C A P1 P2 P2 P2 ;           1: BIAS LEVEL
+
+Read    1 2 3 4 5 6 7 8 9 10 P2 When P1=0
+                                    000: CLASS-A Operation "OFF"
+        C A P1 ;
+                                    001: CLASS-A Operation "ON"
+
+Answer 1 2 3 4 5 6 7 8 9 10         When P1=1
+
+        C A P1 P2 P2 P2 ;           001 - 255
+
+CH      CHANNEL UP/DOWN
+Set
+        1 2 3 4 5 6 7 8 9 10 P1 0: Memory Channel "UP"
+Read
+        C H P1 ;                    1: Memory Channel "DOWN"
+
+        1 2 3 4 5 6 7 8 9 10
+
+Answer 1 2 3 4 5 6 7 8 9 10
+
+CM      ACM
+
+Set     1 2 3 4 5 6 7 8 9 10 P1 0: ACM "OFF"
+
+        C M P1 ;                    1: ACM "ON"
+
+Read    1 2 3 4 5 6 7 8 9 10
+
+        CM ;
+
+Answer 1 2 3 4 5 6 7 8 9 10
+
+        C M P1 ;
+
+Page 5                              FT DX 9000 SERIES CAT OPERATION REFERENCE
+      CAT (COMPUTER AIDED TRANSCEIVER) OPERATION
+
+                            CONTROL COMMAND TABLES
+
+CN    CTCSS TONE FREQUENCY
+Set
+      1 2 3 4 5 6 7 8 9 10 P1 0: Main (VFO-A) Band Receiver
+Read
+      C N P1 P2 P2 ;         1: Sub (VFO-B) Band Receiver
+
+      1 2 3 4 5 6 7 8 9 10 P2 0 - 49: Tone Frequency Number (See "CTCSS Tone Chart" Below)
+
+      C N P1 ;
+
+Answer 1 2 3 4 5 6 7 8 9 10
+
+      C N P1 P2 P2 ;
+
+CO    CONTOUR/APF
+Set
+      1 2 3 4 5 6 7 8 9 10 P1 0: Main (VFO-A) Band Receiver  P3 When P2=0,
+Read                                                                        00: CONTOUR/APF "OFF"
+      C O P1 P2 P3 P3 ;      1: Sub (VFO-B) Band Receiver                   01: CONTOUR "ON"
+                                                                            02: APF "ON"
+      1 2 3 4 5 6 7 8 9 10 P2 0: CONTOUR/APF "ON/OFF"
+                                                                   When P2=1,
+      C O P1 P2 ;            1: CONTOUR FREQUENCY                           01 - 40 (CONTOUR Frequency)
+
+Answer 1 2 3 4 5 6 7 8 9 10
+
+      C O P1 P2 P3 P3 ;
+
+CS    CW SPOT
+
+Set   1 2 3 4 5 6 7 8 9 10 P1 0: OFF
+
+      C S P1 ;               1: ON
+
+Read  1 2 3 4 5 6 7 8 9 10
+
+      CS ;
+
+Answer 1 2 3 4 5 6 7 8 9 10
+
+      C S P1 ;
+
+CT    CTCSS
+
+Set   1 2 3 4 5 6 7 8 9 10 P1 0: Main (VFO-A) Band Receiver
+
+      C T P1 P2 ;            1: Sub (VFO-B) Band Receiver
+
+Read  1 2 3 4 5 6 7 8 9 10 P2 0: CTCSS "OFF"
+                             1: CTCSS ENC/DEC "ON"
+      C T P1 ;
+                             2: CTCSS ENC "ON"
+
+Answer 1 2 3 4 5 6 7 8 9 10
+
+      C T P1 P2 ;
+
+DA    DIMMER
+
+Set   1 2 3 4 5 6 7 8 9 10 P1 00 - 15: VFD Backlight Brightness Level
+
+      D A P1 P1 P2 P2 ;      P2 00 - 15: Meter (except VFD) Brightness Level
+
+Read  1 2 3 4 5 6 7 8 9 10
+
+      DA ;
+
+Answer 1 2 3 4 5 6 7 8 9 10
+
+      D A P1 P1 P2 P2 ;
+
+DN    MIC DWN
+Set
+       1 2 3 4 5 6 7 8 9 10
+Read
+       DN ;
+
+       1 2 3 4 5 6 7 8 9 10
+
+Answer 1 2 3 4 5 6 7 8 9 10
+
+DP    DISPLAY
+
+Set   1 2 3 4 5 6 7 8 9 10 P1 0: World Clock Display                           Ú: This command does not acti-
+
+Read  D P P1 ;               1: Band Scope Display                             vates when the optional Data
+                             2: AF Oscilloscope/Spectrum Analyzer Display      Managemnt Unit is not attached.
+      1 2 3 4 5 6 7 8 9 10   3: Log Book Display
+                             4: Temperature/SWR Display
+      DP ;
+
+Answer 1 2 3 4 5 6 7 8 9 10  5: Rotator Display
+
+      D P P1 ;               6: Memory Channel List Display
+
+DS    DIMMER SWITCH
+
+Set   1 2 3 4 5 6 7 8 9 10 P1 0: DIMMER "OFF"
+
+      D S P1 ;               1: DIMMER "ON"
+
+Read  1 2 3 4 5 6 7 8 9 10
+
+      DS ;
+
+Answer 1 2 3 4 5 6 7 8 9 10
+
+      D S P1 ;
+
+                             CTCSS TONE CHART
+
+               00 67.0 Hz 09 91.5 Hz 18 123.0 Hz 27 162.2 Hz 36 189.9 Hz 45 229.1 Hz
+
+               01 69.3 Hz 10 94.8 Hz 19 127.3 Hz 28 165.5 Hz 37 192.8 Hz 46 233.6 Hz
+
+               02 71.9 Hz 11 97.4 Hz 20 131.8 Hz 29 167.9 Hz 38 196.6 Hz 47 241.8 Hz
+
+               03 74.4 Hz 12 100.0 Hz 21 136.5 Hz 30 171.3 Hz 39 199.5 Hz 48 250.3 Hz
+
+               04 77.0 Hz 13 103.5 Hz 22 141.3 Hz 31 173.8 Hz 40 203.5 Hz 49 254.1 Hz
+
+               05 79.7 Hz 14 107.2 Hz 23 146.2 Hz 32 177.3 Hz 41 206.5 Hz ---  ---
+
+               06 82.5 Hz 15 110.9 Hz 24 151.4 Hz 33 179.9 Hz 42 210.7 Hz ---  ---
+
+               07 85.4 Hz 16 114.8 Hz 25 156.7 Hz 34 183.5 Hz 43 218.1 Hz ---  ---
+
+               08 88.5 Hz 17 118.8 Hz 26 159.8 Hz 35 186.2 Hz 44 225.7 Hz ---  ---
+
+FT DX 9000 SERIES CAT OPERATION REFERENCE                                                   Page 6
+CAT (COMPUTER AIDED TRANSCEIVER) OPERATION
+
+ED      ENCORDER DOWN           CONTROL COMMAND TABLES
+Set
+          123456               7 8 9 10 P1 0: MAIN ENCORDER
+Read                                                            1: SUB ENCORDER
+         E D P1 P2 P2 ;
+                               7 8 9 10 P2 01-99: Steps
+          123456
+                               7 8 9 10
+Answer 1 2 3 4 5 6
+
+EK      ENT KEY
+Set
+          1 2 3 4 5 6 7 8 9 10
+Read
+         EK ;
+
+          1 2 3 4 5 6 7 8 9 10
+
+Answer 1 2 3 4 5 6 7 8 9 10
+
+EU      ENCORDER UP
+Set
+        1 2 3 4 5 6 7 8 9 10 P1 0: MAIN ENCORDER
+Read
+        E U P1 P2 P2 ;                   1: SUB ENCORDER
+
+        1 2 3 4 5 6 7 8 9 10 P2 01-99: Steps
+
+Answer 1 2 3 4 5 6 7 8 9 10
+
+EX      MENU
+Set
+         1 2 3 4 5 6 7 8 nn ** P1 : 001-176 (MENU Number)
+Read
+         E X P1 P1 P1 P2 P2 ~ P2 ; P2 : Parameter
+         1 2 3 4 5 6 7 8 9 10 See Table 1, Table 2, and Table 3.
+
+        E X P1 P1 P1 ;
+
+Answer 1 2 3 4 5 6 7 8 nn **
+
+              E X P1 P1 P1 P2 P2 ~ P2 ;
+
+                                          TABLE 1
+
+P1 FUNCTION                    P2                                                                      BYTE
+001 MAIN BAND AGC FAST DELAY                                                                             4
+002 MAIN BAND AGC FAST HOLD    0020 ~ 4000 msec (20 msec/step)                                           4
+003 MAIN BAND AGC MID DELAY                                                                              4
+004 MAIN BAND AGC MID HOLD     0000 ~ 2000 msec (20 msec/step)                                           4
+005 MAIN BAND AGC SLOW DELAY                                                                             4
+006 MAIN BAND AGC SLOW HOLD    0020 ~ 4000 msec (20 msec/step)                                           4
+007 SUB BAND AGC FAST DELAY                                                                              4
+008 SUB BAND AGC FAST HOLD     0000 ~ 2000 msec (20 msec/step)                                           4
+009 SUB BAND AGC MID DELAY                                                                               4
+010 SUB BAND AGC MID HOLD      0020 ~ 4000 msec (20 msec/step)                                           4
+011 SUB BAND AGC SLOW DELAY                                                                              4
+012 SUB BAND AGC SLOW HOLD     0000 ~ 2000 msec (20 msec/step)                                           4
+013 TFT COLOR                                                                                            1
+014 DIMMER-METER               0020 ~ 4000 msec (20 msec/step)                                           2
+015 DIMMER-VDF                                                                                           2
+016 BAR DISPLAY SELECT         0000 ~ 2000 msec (20 msec/step)                                           1
+017 ROTATOR START UP                                                                                     1
+018 ROTATOR OFFSET ADJ         0020 ~ 4000 msec (20 msec/step)                                           2
+019 RIGHT TX METER                                                                                       1
+020 QMB MAKER                  0000 ~ 2000 msec (20 msec/step)                                           1
+021 MY SCREEN                                                                                            7
+022 LEVEL INDICATOR            0020 ~ 4000 msec (20 msec/step)                                           7
+023 BEACON TIME                                                                                          3
+024 NUMBER STYLE               0000 ~ 2000 msec (20 msec/step)                                           1
+025 CONTEST NUMBER                                                                                       4
+026 CW MEMORY "1" MEMORY TYPE  0: COOL BLUE 1: CONTRAST BLUE 2: FLASH BLUE 3: CONTRAST UMBER 4: UMBER    1
+027 CW MEMORY "2" MEMORY TYPE                                                                            1
+028 CW MEMORY "3" MEMORY TYPE  00 ~ 15                                                                   1
+029 CW MEMORY "4" MEMORY TYPE                                                                            1
+030 CW MEMORY "5" MEMORY TYPE  00 ~ 15                                                                   1
+031 ANTENNA SELECTION MODE                                                                               1
+032 BEEP LEVEL                 0: CLARIFIER OFFSET 1: CW TUNING 2: VRF/TUNE PEAK POSITION 3: NOTCH       3
+033 CAT BAUD RATE                                                                                        1
+034 CAT TIME-OUT TIMER         0: 0°      1: 90°          2: 180°    3: 270°                             1
+035 CAT RTS PORT                                                                                         1
+036 CAT DATA INDICATOR         00 ~ 30 (00 ~ -30°, 2° step)                                              1
+037 MEMORY GROUP                                                                                         1
+038 QUICK SPLIT TUNING OFFSET  0: ALC 1: VDD                                                             3
+039 VFO TRACK                                                                                            1
+                               0: OFF 1: ON
+
+                               0: OFF 1: ON (See Below)
+
+                               0: OFF 1: ON (See Below)
+
+                               000 (OFF) ~ 255 sec
+
+                               0: 1290 1: AunO 2: Aunt 3: A2nO 4: A2nt 5: 12nO 6: 12nt
+
+                               0000 ~ 9999
+
+                               0: TEXT MEMORY 1: MESSAGE MEMORY
+
+                               0: TEXT MEMORY 1: MESSAGE MEMORY
+
+                               0: TEXT MEMORY 1: MESSAGE MEMORY
+
+                               0: TEXT MEMORY 1: MESSAGE MEMORY
+
+                               0: TEXT MEMORY 1: MESSAGE MEMORY
+
+                               0: BAND                  1: STACK
+
+                               000 ~ 255
+
+                               0: 4800 bps              1: 9600 bps 2: 19200 bps 3: 38400 bps
+
+                               0: 10 msec               1: 100 msec 2: 1000 msec 3: 3000 msec
+
+                               0: OFF                   1: ON
+
+                               0: OFF                   1: ON
+
+                               0: OFF                   1: ON
+
+                               -20 ~ +00 (or -00) ~ +20 kHz
+
+                               0: OFF 1: BAND 2: FREQUENCY
+
+                               Menu Item 021 MY SCREEN            Menu Item 022 LEVEL INDICATOR
+
+                               Command P2 7-Byte Details          Command P2 7-Byte Details
+
+                               1 Byte - - - - - 7-Byte            1 Byte - - - - - 7-Byte
+
+                               È          È                       È  È
+                               X X X X X X X                      X X X X X X X
+
+                                              MCH LIST                           VOX DELAY
+
+                                              ROTATOR                            CW DELAY
+
+                                              SWR                                DNR FREQUENCY
+
+                                              LOGBOOK                            NOTCH FREQUENCY
+
+                                              AF SCOPE                           CONTOUR FREQUENCY
+
+                                              RF SCOPE                           CW SPEED
+
+                                              MAP                                CW PITCH
+
+Page 7                                   FT DX 9000 SERIES CAT OPERATION REFERENCE
+CAT (COMPUTER AIDED TRANSCEIVER) OPERATION
+
+CONTROL COMMAND TABLES
+
+                                                                     TABLE 2
+
+P1 FUNCTION                                               P2                                                                                  BYTE
+040 TX TIME OUT TIMER                                                                                                                           1
+041 TRANSVERTER FREQUENCY DISPLAY                         0: OFF 1: 5 min 2: 10 min       3: 15 min      4: 20 min     5: 25 min  6: 30 min     2
+042 -TUNE DIAL STEP                                                                                                                             1
+043 MIC SCAN                                              30 ~ 49 MHz                                                                           1
+044 SCAN RESUME                                                                                                                                 1
+045 AF/RF DIAL SWAP                                       0: STEP-2 1: STEP-1 2: OFF                                                            1
+046 AM MIC GAIN                                                                                                                                 4
+047 AM MIC SELECT                                         0: OFF           1: ON                                                                1
+048 FRONT PANEL KEY JACK TYPE                                                                                                                   1
+049 FRONT PANEL KEY JACK WIRING                           0: PAUSE         1: TIME                                                              1
+050 REAR PANEL KEY JACK TYPE                                                                                                                    1
+051 REAR PANEL KEY JACK WIRING                            0: NORMAL 1: SWAP                                                                     1
+052 CW AUTO MODE                                                                                                                                1
+053 CW BFO INJECTION SIDE                                 1000: MIC KNOB 0000 ~ 0255 (FIX)                                                      1
+054 CW BREAK-IN MODE                                                                                                                            1
+055 CW CARRIER WAVE FORM SHAPE                            0: FRONT JACK 1: DATA JACK               2: PC JACK 3: REAR                           1
+056 CW WEIGHT                                                                                                                                   2
+057 CW FREQUENCY DISPLAY                                  0: OFF           1: BUG       2: IAMBIC KEYER W/O ACS        3: IAMBIC KEYER W/ACS    1
+058 CW PC KEYING                                                                                                                                1
+059 CW QSK TIME                                           0: NORNAL 1: REVERSE                                                                  1
+060 DATA INPUT PORT                                                                                                                             1
+061 DATA INPUT LEVEL                                      0: OFF           1: BUG       2: IAMBIC KEYER W/O ACS        3: IAMBIC KEYER W/ACS    3
+062 DATA OUTPUT BAND                                                                                                                            1
+063 DATA VOX DELAY TIME                                   0: NORNAL 1: REVERSE                                                                  4
+064 DATA VOX GAIN                                                                                                                               3
+065 FM MIC GAIN                                           0: OFF           1: 50 MHz ONLY 2: ON                                                 4
+066 FM MIC SELECT                                                                                                                               1
+067 28 MHz REPEATER SHIFT                                 0: USB           1: LSB         2: AUTO                                               4
+068 50 MHz REPEATER SHIFT                                                                                                                       4
+069 SSB PACKET MODE DISPLAY FREQUENCY                     0: SEMI BREAK-IN                1: FULL BREAK-IN                                      5
+070 SSB PACKET GAIN                                                                                                                             3
+071 SSB PACKET MODE SHIFT FREQUENCY                       0: 1 msec        1: 2 msec    2: 4 msec       3: 6 msec                               5
+072 RTTY MODE RX POLARITY (MARK/SPACE)                                                                                                          1
+073 RTTY MODE TX POLARITY (MARK/SPACE)                    25 (1:2.5) ~ 45 (1:4.5)                                                               1
+074 RTTY MODE SHIFT FREQUENCY                                                                                                                   1
+075 RTTY MODE MARK FREQUENCY                              0: DIRECT FREQUENCY           1: PITCH OFFSET                                         1
+076 SSB MIC SELECT                                                                                                                              1
+077 SSB MODE TX BPF BANDWIDTH                             0: OFF           1: ON                                                                1
+
+078 LSB RX CARRIER POINT                                  0: 15 msec 1: 20 msec 2: 25 mesc 3: 30 msec                                           4
+079 LSB TX CARRIER POINT                                                                                                                        4
+080 USB RX CARRIER POINT                                  0: DATA JACK        1: PC JACK                                                        4
+081 USB TX CARRIER POINT                                                                                                                        4
+082 AGC GAIN CURVE                                        000 ~ 255                                                                             1
+083 HEADPHONE MIX                                                                                                                               1
+084 SPEAKER MIX                                           0: MAIN (VFO-A) BAND          1: SUB (VFO-B) BAND                                     1
+085 MAIN BAND CONTOUR LEVEL                                                                                                                     3
+086 MAIN BAND CONTOUR WIDTH                               0030 ~ 3000 msec                                                                      2
+087 SUB BAND CONTOUR LEVEL                                                                                                                      3
+088 SUB BAND CONTOUR WIDTH                                000 ~ 255                                                                             2
+089 IF NOTCH WIDTH                                                                                                                              1
+090 MAIN BAND CW FILTER PASSBAND CHARACTER                1000: MIC KNOB 0000 ~ 0255 (FIX)                                                      1
+091 MAIN BAND CW FILTER SHAPE FACTOR                                                                                                            1
+092 MAIN BAND CW FILTER BANDWIDTH                         0: FRONT JACK 1: DATA JACK               2: PC JACK 3: REAR                           2
+093 MAIN BAND PACKT FILTER PASSBAND CHARACTER                                                                                                   1
+094 MAIN BAND PACKT FILTER SHAPE FACTOR                   0000 ~ 1000 kHz (10 Hz/step)                                                          1
+095 MAIN BAND PACKT FILTER BANDWIDTH                                                                                                            2
+096 MAIN BAND RTTY FILTER PASSBAND CHARACTER              0000 ~ 4000 kHz (10 Hz/step)                                                          1
+097 MAIN BAND RTTY FILTER SHAPE FACTOR                                                                                                          1
+098 MAIN BAND RTTY FILTER BANDWIDTH                       -3000 ~ +0000 (or -0000) ~ +3000 kHz (10 Hz/step)                                     2
+099 MAIN BAND SSB FILTER PASSBAND CHARACTER                                                                                                     1
+100 MAIN BAND SSB FILTER SHAPE FACTOR                     000 ~ 255                                                                             1
+101 MAIN BAND SSB NARROW FILTER BANDWIDTH                                                                                                       2
+                                                          -3000 ~ +0000 (or -0000) ~ +3000 kHz (10 Hz/step)
+102 SUB BAND CW FILTER PASSBAND CHARACTER                                                                                                       1
+103 SUB BAND CW FILTER SHAPE FACTOR                       0: NORNAL 1: REVERSE                                                                  1
+104 SUB BAND CW FILTER BANDWIDTH                                                                                                                2
+105 SUB BAND PACKT FILTER PASSBAND CHARACTER              00.: NORNAL 1: REVERSE                                                                1
+106 SUB BAND PACKT FILTER SHAPE FACTOR                                                                                                          1
+107 SUB BAND PACKT FILTER BANDWIDTH                       1: 170 Hz        1: 200 Hz    2: 425 Hz       3: 850 Hz                               2
+108 SUB BAND RTTY FILTER PASSBAND CHARACTER                                                                                                     1
+109 SUB BAND RTTY FILTER SHAPE FACTOR                     1: 1275 Hz 2: 2125 Hz                                                                 1
+110 SUB BAND RTTY FILTER BANDWIDTH                                                                                                              2
+111 SUB BAND SSB FILTER PASSBAND CHARACTER                0: FRONT JACK 1: DATA JACK               2: PC JACK 3: REAR                           1
+112 SUB BAND SSB FILTER SHAPE FACTOR                                                                                                            1
+113 SUB BAND SSB NARROW FILTER BANDWIDTH                  0: 50 - 3000 Hz     1: 100 - 2900 Hz 2: 200 - 2800 Hz                                 2
+
+114 MAIN BAND SPECTRUM SCOPE SCAN START FREQ (1.8 MHz)    3: 300 - 2700 Hz 4: 400 - 2600 Hz 5: 3000WB                                           5
+115 MAIN BAND SPECTRUM SCOPE SCAN START FREQ. (3.5 MHz)                                                                                         5
+116 MAIN BAND SPECTRUM SCOPE SCAN START FREQ. (5.0 MHz)   -200 ~ +000 (or -000) ~ +200 Hz (10 Hz/step)                                          5
+117 MAIN BAND SPECTRUM SCOPE SCAN START FREQ. (7.0 MHz)                                                                                         5
+118 MAIN BAND SPECTRUM SCOPE SCAN START FREQ. (10 MHz)    -200 ~ +000 (or -000) ~ +200 Hz (10 Hz/step)                                          5
+119 MAIN BAND SPECTRUM SCOPE SCAN START FREQ. (14 MHz)                                                                                          5
+120 MAIN BAND SPECTRUM SCOPE SCAN START FREQ. (18 MHz)    -200 ~ +000 (or -000) ~ +200 Hz (10 Hz/step)                                          5
+121 MAIN BAND SPECTRUM SCOPE SCAN START FREQ. (21 MHz)                                                                                          5
+122 MAIN BAND SPECTRUM SCOPE SCAN START FREQ. (24.5 MHz)  -200 ~ +000 (or -000) ~ +200 Hz (10 Hz/step)                                          5
+123 MAIN BAND SPECTRUM SCOPE SCAN START FREQ. (28 MHz)                                                                                          5
+124 MAIN BAND SPECTRUM SCOPE SCAN START FREQ. (50 MHz)    0: NORMAL 1: SLOPED                                                                   5
+125 SUB BAND SPECTRUM SCOPE SCAN START FREQ (1.8 MHz)                                                                                           5
+                                                          0: SEPARATE 1: COMBINE-1        2: COMBINE-2
+
+                                                          0: SEPARATE 1: COMBINE
+
+                                                          -40 ~ +00 (or -00) ~ +20 dB
+
+                                                          01 ~ 11
+
+                                                          -40 ~ +00 (or -00) ~ +20 dB
+
+                                                          01 ~ 11
+
+                                                          0: NARROW 1: WIDE
+
+                                                          0: SOFT          1: SHARP
+
+                                                          0: STEEP         1: MEDIUM 2: GENTLE
+
+                                                          00: 25 Hz        01: 50 Hz    02: 100 Hz 03: 200 Hz 04: 300 Hz 05: 400 Hz
+
+                                                          0: SOFT          1: SHARP
+
+                                                          0: STEEP         1: MEDIUM 2: GENTLE
+
+                                                          00: 25 Hz        01: 50 Hz    02: 100 Hz 03: 200 Hz 04: 300 Hz 05: 400 Hz
+
+                                                          0: SOFT          1: SHARP
+
+                                                          0: STEEP         1: MEDIUM 2: GENTLE
+
+                                                          0: 25 Hz         1: 50 Hz     2: 100 Hz       3: 200 Hz   4: 300 Hz     5: 400 Hz
+
+                                                          0: SOFT          1: SHARP
+
+                                                          0: STEEP         1: MEDIUM 2: GENTLE
+
+                                                          00: 200 Hz 01: 400 Hz 02: 600 Hz 03: 850 Hz 04: 1100 Hz 05: 1350 Hz
+
+                                                          06: 1500 Hz 07: 1650 Hz 08: 1800 Hz 09: 1950 Hz 10: 2100 Hz 11: 2250 Hz
+
+                                                          0: SOFT          1: SHARP
+
+                                                          0: STEEP         1: MEDIUM 2: GENTLE
+
+                                                          00: 25 Hz        01: 50 Hz    02: 100 Hz 03: 200 Hz 04: 300 Hz 05: 400 Hz
+
+                                                          0: SOFT          1: SHARP
+
+                                                          0: STEEP         1: MEDIUM 2: GENTLE
+
+                                                          00: 25 Hz        01: 50 Hz    02: 100 Hz 03: 200 Hz 04: 300 Hz 05: 400 Hz
+
+                                                          0: SOFT          1: SHARP
+
+                                                          0: STEEP         1: MEDIUM 2: GENTLE
+
+                                                          00: 25 Hz        01: 50 Hz    02: 100 Hz 03: 200 Hz 04: 300 Hz 05: 400 Hz
+
+                                                          0: SOFT          1: SHARP
+
+                                                          0: STEEP         1: MEDIUM 2: GENTLE
+
+                                                          00: 200 Hz 01: 400 Hz 02: 600 Hz 03: 850 Hz 04: 1100 Hz 05: 1350 Hz
+
+                                                          06: 1500 Hz 07: 1650 Hz 08: 1800 Hz 09: 1950 Hz 10: 2100 Hz 11: 2250 Hz
+
+                                                          01800 ~ 01999 (1.800 MHz ~ 1.999 MHz)
+
+                                                          03500 ~ 03999 (3.500 MHz ~ 3.999 MHz)
+
+                                                          05250 ~ 05499 (5.250 MHz ~ 5.499 MHz)
+
+                                                          07000 ~ 07299 (7.000 MHz ~ 7.299 MHz)
+
+                                                          10100 ~ 10149 (10.100 MHz ~ 10.149 MHz)
+
+                                                          14000 ~ 14349 (14.000 MHz ~ 14.349 MHz)
+
+                                                          18000 ~ 18199 (18.000 MHz ~ 18.199 MHz)
+
+                                                          21000 ~ 21449 (21.000 MHz ~ 21.449 MHz)
+
+                                                          24800 ~ 24989 (24.800 MHz ~ 24.989 MHz)
+
+                                                          28000 ~ 29699 (28.000 MHz ~ 29.699 MHz)
+
+                                                          50000 ~ 53999 (50.000 MHz ~ 53.999 MHz)
+
+                                                          01800 ~ 01999 (1.800 MHz ~ 1.999 MHz)
+
+FT DX 9000 SERIES CAT OPERATION REFERENCE                                                                                                    Page 8
+CAT (COMPUTER AIDED TRANSCEIVER) OPERATION
+
+                                            CONTROL COMMAND TABLES
+
+                                                                       TABLE 3
+
+P1 FUNCTION                                             P2                                                                                       BYTE
+                                                                                                                                                   5
+126 SUB BAND SPECTRUM SCOPE SCAN START FREQ. (3.5 MHz)  03500 ~ 03999 (3.500 MHz ~ 3.999 MHz)                                                      5
+                                                                                                                                                   5
+127 SUB BAND SPECTRUM SCOPE SCAN START FREQ. (5.0 MHz)  05250 ~ 05499 (5.250 MHz ~ 5.499 MHz)                                                      5
+                                                                                                                                                   5
+128 SUB BAND SPECTRUM SCOPE SCAN START FREQ. (7.0 MHz)  07000 ~ 07299 (7.000 MHz ~ 7.299 MHz)                                                      5
+                                                                                                                                                   5
+129 SUB BAND SPECTRUM SCOPE SCAN START FREQ. (10 MHz)   10100 ~ 10149 (10.100 MHz ~ 10.149 MHz)                                                    5
+                                                                                                                                                   5
+130 SUB BAND SPECTRUM SCOPE SCAN START FREQ. (14 MHz)   14000 ~ 14349 (14.000 MHz ~ 14.349 MHz)                                                    5
+                                                                                                                                                   1
+131 SUB BAND SPECTRUM SCOPE SCAN START FREQ. (18 MHz)   18000 ~ 18199 (18.000 MHz ~ 18.199 MHz)                                                    1
+                                                                                                                                                   1
+132 SUB BAND SPECTRUM SCOPE SCAN START FREQ. (21 MHz)   21000 ~ 21449 (21.000 MHz ~ 21.449 MHz)                                                    1
+                                                                                                                                                   1
+133 SUB BAND SPECTRUM SCOPE SCAN START FREQ. (24.5 MHz) 24800 ~ 24989 (24.800 MHz ~ 24.989 MHz)                                                    1
+                                                                                                                                                  13
+134 SUB BAND SPECTRUM SCOPE SCAN START FREQ. (28 MHz)   28000 ~ 29699 (28.000 MHz ~ 29.699 MHz)                                                    2
+
+135 SUB BAND SPECTRUM SCOPE SCAN START FREQ. (50 MHz)   50000 ~ 53999 (50.000 MHz ~ 53.999 MHz)                                                    3
+                                                                                                                                                   2
+136 DIAL STEP                                           0: 1 Hz        1: 5 Hz                    2: 10 Hz                                         2
+
+137 CW FINE TUNING                                      0: OFF         1: ON                                                                       3
+                                                                                                                                                   2
+138 SUB VFO-B KNOB MHz STEP                             0: 1 MHz       1: 100 kHz                                                                  2
+
+139 AM CH STEP                                          0: 2.5 kHz     1: 5 kHz                   2: 9 kHz  3: 10 kHz  4:12.5 kHz                  3
+                                                                                                                                                   2
+140 FM CH STEP                                          0: 5 kHz       1: 6.25 kHz 2: 10 kHz                3: 12.5 kHz 4: 25 kHz                  2
+
+141 FM DIALSTEP                                         0: 10 Hz       1: 100 Hz                                                                   3
+                                                                                                                                                   2
+142 MY BAND SELECT                                      0: OFF         1: ON (See Below)                                                           2
+
+143 FRONT MIC EQUAQLIZER CENTER FREQUENCY (LOW RANGE) 00: OFF          01: 100 Hz                 02: 200 Hz           03: 300 Hz   04: 400 Hz     3
+                                                                                                                                                   2
+                                                        05: 500 Hz 06: 600 Hz                     07: 700 Hz                                       2
+
+144 FRONT MIC EQUAQLIZER GAIN (LOW RANGE)               -10 ~ +00 (or -00) ~ +10                                                                   3
+                                                                                                                                                   2
+145 FRONT MIC EQUAQLIZER BANDWIDTH (LOW RANGE)          01 ~ 10                                                                                    2
+
+146 FRONT MIC EQUAQLIZER CENTER FREQUENCY (MID RANGE) 00: OFF          01: 700 Hz                 02: 800 Hz           03: 900 Hz   04: 1000 Hz    3
+                                                                                                                                                   2
+                                                        05: 1100 Hz 06: 1200 Hz                   07: 1300 Hz          08: 1400 Hz  09: 1500 Hz
+                                                                                                                                                   2
+147 FRONT MIC EQUAQLIZER GAIN (MID RANGE)               -10 ~ +00 (or -00) ~ +10
+                                                                                                                                                   3
+148 FRONT MIC EQUAQLIZER BANDWIDTH (MID RANGE)          01 ~ 10                                                                                    2
+
+149 FRONT MIC EQUAQLIZER CENTER FREQUENCY (HIGH RANGE) 00: OFF         01: 1500 Hz 02: 1600 Hz 03: 1700 Hz 04: 18000 Hz 05: 1900 Hz                2
+
+                                                        06: 2000 Hz 07: 2100 Hz 08: 2200 Hz 09: 2300 Hz 10: 2400 Hz 11: 2500 Hz                    3
+                                                                                                                                                   2
+                                                        12: 2600 Hz 13: 2700 Hz 14: 2800 Hz 15: 2900 Hz 16: 3000 Hz 17: 3100 Hz
+                                                                                                                                                   1
+                                                        18: 3200 Hz
+                                                                                                                                                   1
+150 FRONT MIC EQUAQLIZER GAIN (HIGH RANGE)              -10 ~ +00 (or -00) ~ +10                                                                   1
+                                                                                                                                                   1
+151 FRONT MIC EQUAQLIZER BANDWIDTH (HIGH RANGE)         01 ~ 10
+                                                                                                                                                   1
+152 REAR MIC EQUAQLIZER CENTER FREQUENCY (LOW RANGE)    00: OFF        01: 100 Hz                 02: 200 Hz           03: 300 Hz   04: 400 Hz     1
+                                                                                                                                                   1
+                                                        05: 500 Hz 06: 600 Hz                     07: 700 Hz
+
+153 REAR MIC EQUAQLIZER GAIN (LOW RANGE)                -10 ~ +00 (or -00) ~ +10
+
+154 REAR MIC EQUAQLIZER BANDWIDTH (LOW RANGE)           01 ~ 10
+
+155 REAR MIC EQUAQLIZER CENTER FREQUENCY (MID RANGE)    00: OFF        01: 700 Hz                 02: 800 Hz           03: 900 Hz   04: 1000 Hz
+
+                                                        05: 1100 Hz 06: 1200 Hz                   07: 1300 Hz          08: 1400 Hz  09: 1500 Hz
+
+156 REAR MIC EQUAQLIZER GAIN (MID RANGE)                -10 ~ +00 (or -00) ~ +10
+
+157 REAR MIC EQUAQLIZER BANDWIDTH (MID RANGE)           01 ~ 10
+
+158 REAR MIC EQUAQLIZER CENTER FREQUENCY (HIGH RANGE) 00: OFF          01: 1500 Hz 02: 1600 Hz 03: 1700 Hz 04: 18000 Hz 05: 1900 Hz
+
+                                                        06: 2000 Hz 07: 2100 Hz 08: 2200 Hz 09: 2300 Hz 10: 2400 Hz 11: 2500 Hz
+
+                                                        12: 2600 Hz 13: 2700 Hz 14: 2800 Hz 15: 2900 Hz 16: 3000 Hz 17: 3100 Hz
+
+                                                        18: 3200 Hz
+
+159 REAR MIC EQUAQLIZER GAIN (HIGH RANGE)               -10 ~ +00 (or -00) ~ +10
+
+160 REAR MIC EQUAQLIZER BANDWIDTH (HIGH RANGE)          01 ~ 10
+
+161 SPEECH PROCESSOR EQUAQLIZER CENTER FREQUENCY 00: OFF               01: 100 Hz                 02: 200 Hz           03: 300 Hz   04: 400 Hz
+
+(LOW RANGE)                                             05: 500 Hz 06: 600 Hz                     07: 700 Hz
+
+162 SPEECH PROCESSOR EQUAQLIZER GAIN (LOW RANGE) -10 ~ +00 (or -00) ~ +10
+
+163 SPEECH PROCESSOR EQUAQLIZER BANDWIDTH               01 ~ 10
+
+(LOW RANGE)
+
+164 SPEECH PROCESSOR EQUAQLIZER CENTER FREQUENCY 00: OFF               01: 700 Hz                 02: 800 Hz           03: 900 Hz   04: 1000 Hz
+
+(MID RANGE)                                             05: 1100 Hz 06: 1200 Hz                   07: 1300 Hz          08: 1400 Hz  09: 1500 Hz
+
+165 SPEECH PROCESSOR EQUAQLIZER GAIN (MID RANGE) -10 ~ +00 (or -00) ~ +10
+
+166 SPEECH PROCESSOR EQUAQLIZER BANDWIDTH               01 ~ 10
+
+(MID RANGE)
+
+167 SPEECH PROCESSOR EQUAQLIZER CENTER FREQUENCY 00: OFF               01: 1500 Hz 02: 1600 Hz 03: 1700 Hz 04: 18000 Hz 05: 1900 Hz
+
+(HIGH RANGE)                                            06: 2000 Hz 07: 2100 Hz 08: 2200 Hz 09: 2300 Hz 10: 2400 Hz 11: 2500 Hz
+
+                                                        12: 2600 Hz 13: 2700 Hz 14: 2800 Hz 15: 2900 Hz 16: 3000 Hz 17: 3100 Hz
+
+                                                        18: 3200 Hz
+
+168 SPEECH PROCESSOR EQUAQLIZER GAIN (HIGH RANGE) -10 ~ +00 (or -00) ~ +10
+
+169 SPEECH PROCESSOR EQUAQLIZER BANDWIDTH               01 ~ 10
+
+(HIGH RANGE)
+
+170 MAXIMUM OUTPUT POWER LIMIT                          FT DX 9000D/Contest                       0: 10 W   1: 50 W    2: 100 W     3: 200 W
+
+                                                        FT DX 9000MP                              0: 50 W   1: 100 W   2: 200 W     3: 400 W
+
+171 RF PWR KNOB FUNCTION                                0: ALL MODE 1: CARRIER
+
+172 TX-GND JACK                                         0: DISABLE 1: ENABLE
+
+173 TUNER DRIVEING POWER                                FT DX 9000D/Contest                       0: 10 W   1: 50 W    2: 100 W     3: 200 W
+
+                                                        FT DX 9000MP                              0: 50 W   1: 100 W   2: 200 W     3: 400 W
+
+174 FULL DUPLEX OPERATION                               0: SIMPLEX 1: DUPLEX
+
+175 VOX OPERATION                                       0: MIC INPUT 1: DATA INPUT
+
+176 EMERGENCY CHANNEL                                   0: DISABLE 1: ENABLE
+
+                                                        Menu Item 142 MY BAND SELECT
+
+                                                        Command P2 13-Byte Details
+
+                                                        1 Byte - - - - - - - - - - - - - 13-Byte
+
+                                                        È           È
+                                                        X X X X X X X X X X X X X
+
+                                                                                    TRANSVERTER
+
+                                                                                    GENERAL
+
+                                                                                    50 MHz
+
+                                                                                    28 MHz
+
+                                                                                    24.5 MHz
+
+                                                                                    21 MHz
+
+                                                                                    18 MHz
+
+                                                                                    14 MHz
+
+                                                                                    10 MHz
+
+                                                                                    7 MHz
+
+                                                                                    5 MHz
+
+                                                                                    3.5 MHz
+
+                                                                                    1.8 MHz
+
+Page 9                                                           FT DX 9000 SERIES CAT OPERATION REFERENCE
+        CAT (COMPUTER AIDED TRANSCEIVER) OPERATION
+
+                           CONTROL COMMAND TABLES
+
+FA      FREQUENCY VFO-A
+Set      1 2 3 4 5 6 7 8 9 10 P1 00300000 - 60000000 (Hz)
+         F A P1 P1 P1 P1 P1 P1 P1 P1
+Read
+Answer   11 12 13 14 15 16 17 18 19 20
+
+         ;
+
+         1 2 3 4 5 6 7 8 9 10
+
+         FA ;
+
+         1 2 3 4 5 6 7 8 9 10
+
+         F A P1 P1 P1 P1 P1 P1 P1 P1
+
+         11 12 13 14 15 16 17 18 19 20
+
+         ;
+
+FB      FREQUENCY VFO-B
+Set      1 2 3 4 5 6 7 8 9 10 P1 00300000 - 60000000 (Hz)
+         F B P1 P1 P1 P1 P1 P1 P1 P1
+Read
+Answer   11 12 13 14 15 16 17 18 19 20
+
+         ;
+
+         1 2 3 4 5 6 7 8 9 10
+
+         FB ;
+
+         1 2 3 4 5 6 7 8 9 10
+
+         F B P1 P1 P1 P1 P1 P1 P1 P1
+
+         11 12 13 14 15 16 17 18 19 20
+
+         ;
+
+FK      FUNCTION KEY
+
+Set     1 2 3 4 5 6 7 8 9 10 P1 1: F1
+
+Read    F K P1 ;              2: F2
+                              3: F3
+        1 2 3 4 5 6 7 8 9 10  4: F4
+
+                              5: F5
+
+Answer 1 2 3 4 5 6 7 8 9 10   6: F6
+
+                              7: F7
+
+FR      FUNCTION RX
+
+Set     1 2 3 4 5 6 7 8 9 10  P1 0: Main (VFO-A) Band Receiver: RX,     Sub (VFO-B) Band Receiver: "OFF"
+                                  1: Main (VFO-A) Band Receiver: Mute,  Sub (VFO-B) Band Receiver: "OFF"
+        F R P1 ;                  2: Main (VFO-A) Band Receiver: RX,    Sub (VFO-B) Band Receiver: RX
+                                  3: Main (VFO-A) Band Receiver: Mute,  Sub (VFO-B) Band Receiver: RX
+Read    1 2 3 4 5 6 7 8 9 10
+
+        FR ;
+
+Answer 1 2 3 4 5 6 7 8 9 10
+
+        F R P1 ;
+
+FS      FAST STEP
+
+Set     1 2 3 4 5 6 7 8 9 10 P1 0: FAST Key "OFF"
+
+        F S P1 ;              1: FAST Key "ON"
+
+Read    1 2 3 4 5 6 7 8 9 10
+
+        FS ;
+
+Answer 1 2 3 4 5 6 7 8 9 10
+
+        F S P1 ;
+
+FT      FUNCTION TX
+
+Set     1 2 3 4 5 6 7 8 9 10 P1 0: TX Band = Main (VFO-A) Band Q Sub (VFO-B) Band (Toggle)
+Read
+        F T P1 ;              1: TX Band = Sub (VFO-B) Band Q Main (VFO-A) Band (Toggle)
+
+        1 2 3 4 5 6 7 8 9 10  2: TX Band = Main (VFO-A) Band
+
+        FT ;                  3: TX Band = Sub (VFO-B) Band
+
+                              P2 0: TX Band = Main (VFO-A) Band
+
+Answer 1 2 3 4 5 6 7 8 9 10   1: TX Band = Sub (VFO-B) Band
+
+        F T P2 ;
+
+GT      AGC FUNCTION
+
+Set     1 2 3 4 5 6 7 8 9 10 P1 0: Main (VFO-A) Band       P3 0: AGC "OFF"
+                                                                 1: AGC "FAST"
+        G T P1 P2 ;           1: Sub (VFO-B) Band                2: AGC "MID"
+                                                                 3: AGC "SLOW"
+Read    1 2 3 4 5 6 7 8 9 10 P2 0: AGC "OFF"                     4: AGC "AUTO-FAST"
+                              1: AGC "FAST"                      5: AGC "AUTO-MID"
+        G T P1 ;                                                 6: AGC "AUTO-SLOW"
+                              2: AGC "MID"
+
+Answer 1 2 3 4 5 6 7 8 9 10   3: AGC "SLOW"
+
+        G T P1 P3 ;           4: AGC "AUTO"
+
+ID      IDENTIFICATION
+Set
+        1 2 3 4 5 6 7 8 9 10 P1 0101: FTDX9000D
+Read
+        1 2 3 4 5 6 7 8 9 10  0102: FTDX9000Contest
+                              0103: FTDX9000MP
+
+        ID;
+
+Answer 1 2 3 4 5 6 7 8 9 10
+
+        I D P1 P1 P1 P1 ;
+
+FT DX 9000 SERIES CAT OPERATION REFERENCE                                                                 Page 10
+CAT (COMPUTER AIDED TRANSCEIVER) OPERATION
+
+                              CONTROL COMMAND TABLES
+
+IF      INFORMATION
+Set
+        1 2 3 4 5 6 7 8 9 10 P1 000-117 (Memory Channel) P2 VFO-A Frequency (Hz)
+Read
+                                         P3 Clarifier Direction +: Plus Shift, --: Minus Shift
+Answer
+        1 2 3 4 5 6 7 8 9 10             Clarifier Offset: 0000 - 9999 (Hz)
+
+        IF;                              P4 0: RX CLAR "OFF" 1: RX CLAR "ON"
+
+                                         P5 0: TX CLAR "OFF" 1: TX CLAR "ON"
+
+        1 2 3 4 5 6 7 8 9 10 P6 MODE 1: LSB 2: USB 3: CW 4: FM 5: AM 6: FSK (RTTY-LSB)
+
+        I F P1 P1 P1 P2 P2 P2 P2 P2      7: CW-R 8: PKT-L 9: FSK-R (RTTY-USB) A: PKT-FM
+
+        11 12 13 14 15 16 17 18 19 20    B: FM-N C: PKT-U
+
+                                         P7 0: VFO 1: Memory 2: Memory Tune 3: Quick Memory Bank (QMB) 4: QMB-MT
+        P2 P2 P2 P3 P3 P3 P3 P3 P4 P5 P8 0: CTCSS "OFF" 1: CTCSS ENC/DEC
+                                                                                                2: CTCSS ENC
+
+        21 22 23 24 25 26 27 28 29 30 P9: Tone Number (See page 6: "CTCSS Tone Chart")
+
+        P6 P7 P8 P9 P9 P10 ;             P10 0: Simplex 1: Plus Shift  2: Minus Shift
+
+IS      IF-SHIFT
+
+Set     123456789                 10 P1 0: Main (VFO-A) Band Receiver
+                                              1: Sub (VFO-B) Band Receiver
+        I S P1 -/+ P2 P2 P2 P2 ;
+                                  10 P2 --1000 ~ +1000 Hz
+Read    123456789
+                                  10
+        I S P1 ;
+
+Answer 1 2 3 4 5 6 7 8 9
+
+        I S P1 -/+ P2 P2 P2 P2 ;
+
+KC      KEY COMMAND
+
+Set     1 2 3 4 5 6 7 8 9 10 P1 00: B-DISP "OFF"                             P3 0: OFF
+                                                                                   1: ON
+        K C P1 P1 P2 ;                   01: VDD (Contest/MP only)
+Read                                     01: BIAS (Contest/MP only)
+        1 2 3 4 5 6 7 8 9 10             01: TEMP (Contest/MP only)
+                                         01: SWR (Contest/MP only)
+        K C P1 P1 ;
+
+Answer 1 2 3 4 5 6 7 8 9 10 P2 0 (Fixed)
+
+        K C P1 P1 P3 ;
+
+KM      KEYER MEMORY
+
+Set     1 2 3 4 5 6 7 ~ 53 ** P1 1 - 5 : Keyer Memory Channel Number
+
+        K M P1 P2 P2 P2 P2 ~ P2 ; P2 Message Characters (up to 50 characters)
+
+Read    1 2 3 4 5 6 7 8 9 10
+
+        K M P1 ;
+
+Answer 1 2 3 4 5 6 7 ~ 53 **
+
+              K M P1 P2 P2 P2 P2 ~ P2 ;
+
+KP      KEY PITCH
+
+Set     1 2 3 4 5 6 7 8 9 10 P1 00: 300 Hz 07: 650 Hz 14: 1000 Hz
+
+        K P P1 P1 ;                      01: 350 Hz  08: 700 Hz        15: 1050 Hz
+                                         02: 400 Hz  09: 750 Hz
+Read    1 2 3 4 5 6 7 8 9 10             03: 450 Hz  10: 800 Hz
+                                         04: 500 Hz  11: 850 Hz
+        KP ;
+
+Answer 1 2 3 4 5 6 7 8 9 10              05: 550 Hz 12: 900 Hz
+
+        K P P1 P1 ;                      06: 600 Hz 13: 950 Hz
+
+KR      KEYER
+
+Set     1 2 3 4 5 6 7 8 9 10 P1 0: KEYER "OFF"
+
+        K R P1 ;                         1: KEYER "ON"
+
+Read    1 2 3 4 5 6 7 8 9 10
+
+        KR ;
+
+Answer 1 2 3 4 5 6 7 8 9 10
+
+        K R P1 ;
+
+KS      KEY SPEED
+
+Set     1 2 3 4 5 6 7 8 9 10 P1 004 - 060 (WPM)
+
+        K S P1 P1 P1 ;
+
+Read    1 2 3 4 5 6 7 8 9 10
+
+        KS ;
+
+Answer 1 2 3 4 5 6 7 8 9 10
+
+        K S P1 P1 P1 ;
+
+KY      CW KEYING
+
+Set     1 2 3 4 5 6 7 8 9 10 P1 1: Keyer Memory "1" Playback                  6: Message Keyer "1" Playback
+                                                                              7: Message Keyer "2" Playback
+Read    K Y P1 ;                         2: Keyer Memory "2" Playback         8: Message Keyer "3" Playback
+                                         3: Keyer Memory "3" Playback         9: Message Keyer "4" Playback
+        1 2 3 4 5 6 7 8 9 10             4: Keyer Memory "4" Playback         A: Message Keyer "5" Playback
+
+                                         5: Keyer Memory "5" Playback
+
+Answer 1 2 3 4 5 6 7 8 9 10
+
+Page 11                                  FT DX 9000 SERIES CAT OPERATION REFERENCE
+      CAT (COMPUTER AIDED TRANSCEIVER) OPERATION
+
+                         CONTROL COMMAND TABLES
+
+LK    LOCK
+
+Set   1 2 3 4 5 6 7 8 9 10 P1 0: DIAL Lock "OFF"
+
+      L K P1 ;                       1: DIAL Lock "ON"
+
+Read  1 2 3 4 5 6 7 8 9 10
+
+      LK ;
+
+Answer 1 2 3 4 5 6 7 8 9 10
+
+      L K P1 ;
+
+LM    LOAD MESSEGE
+
+Set   1 2 3 4 5 6 7 8 9 10 P1 0: DVS                 P2 When P1=0                             When P1=1
+
+      L M P1 P2 ;                    1: P. B            0: DVS (Recording Stop)               0: P.B (Recording Stop)
+
+Read  1 2 3 4 5 6 7 8 9 10                              1: DVS (CH "1" Recording Start/Stop) 1: P.B (Recording Start)
+
+      L M P1 ;                                          2: DVS (CH "2" Recording Start/Stop)
+
+                                                        3: DVS (CH "3" Recording Start/Stop)
+
+Answer 1 2 3 4 5 6 7 8 9 10                             4: DVS (CH "4" Recording Start/Stop)
+
+      L M P1 P2 ;                                       5: DVS (CH "5" Recording Start/Stop)
+
+MA    MEMORY CHANNEL TO VFO-A  9 10
+Set                            9 10
+       12345678
+Read
+      MA ;
+
+       12345678
+
+Answer 1 2 3 4 5 6 7 8 9 10
+
+MC    MEMORY CHANNEL
+
+Set   1 2 3 4 5 6 7 8 9 10 P1 001 - 117: Memory Channel Number
+
+Read  M C P1 P1 P1 ;                          001 - 099: Regular Memory Channel
+                                              100: P1L
+      1 2 3 4 5 6 7 8 9 10                    101: P1U
+
+      MC ;                                      ~
+
+Answer 1 2 3 4 5 6 7 8 9 10                   116: P9L
+
+      M C P1 P1 P1 ;                          117: P9U
+
+MD    OPERATING MODE
+
+Set   1 2 3 4 5 6 7 8 9 10 P1 0: Main (VFO-A) Band
+
+      M D P1 P2 ;                    1: Sub (VFO-B) Band
+
+Read  1 2 3 4 5 6 7 8 9 10 P2 MODE 1: LSB 2: USB 3: CW 4: FM 5: AM 6: FSK (RTTY-LSB)
+                                              7: CW-R 8: PKT-L 9: FSK-R (RTTY-USB) A: PKT-FM
+      M D P1 ;
+                                              B: FM-N C: PKT-U
+
+Answer 1 2 3 4 5 6 7 8 9 10
+
+      M D P1 P2 ;
+
+MG    MIC GAIN
+Set    1 2 3 4 5 6 7 8 9 10 P1 000 - 255
+
+      M G P1 P1 P1 ;
+
+Read  1 2 3 4 5 6 7 8 9 10
+
+      MG ;
+
+Answer 1 2 3 4 5 6 7 8 9 10
+
+      M G P1 P1 P1 ;
+
+MK    MODE KEY
+
+Set   1 2 3 4 5 6 7 8 9 10 P1 KEY 0: LSB
+
+Read  M K P1 ;                                1: USB
+                                              2: CW
+      1 2 3 4 5 6 7 8 9 10                    3: AM
+
+                                              4: FM
+
+Answer 1 2 3 4 5 6 7 8 9 10                   5: RTTY
+
+                                              6: PKT
+
+ML    MONITOR LEVEL
+
+Set   1 2 3 4 5 6 7 8 9 10 P1 0: MONI "ON/OFF"
+
+      M L P1 P2 P2 P2 ;              1: MONI Level
+
+Read  1 2 3 4 5 6 7 8 9 10 P2 When P1=0
+                                     000: MONI "OFF"
+      M L P1 ;
+                                     001: MONI "ON"
+
+Answer 1 2 3 4 5 6 7 8 9 10          When P1=1
+
+      M L P1 P2 P2 P2 ;              001 - 255
+
+FT DX 9000 SERIES CAT OPERATION REFERENCE                                                     Page 12
+CAT (COMPUTER AIDED TRANSCEIVER) OPERATION
+
+                              CONTROL COMMAND TABLES
+
+MR      MEMORY CHANNEL READ
+Set
+        1 2 3 4 5 6 7 8 9 10 P1 Memory Channel Number                       P2 Memory Channel Frequency (Hz)
+Read
+                                       P3 Clarifier Direction +: Plus Shift, --: Minus Shift
+Answer
+        1 2 3 4 5 6 7 8 9 10           Clarifier Offset: 0000 - 9999 (Hz)
+
+        M R P1 P1 P1 ;                 P4 0: RX CLAR "OFF" 1: RX CLAR "ON"
+
+                                       P5 0: TX CLAR "OFF" 1: TX CLAR "ON"
+
+        1 2 3 4 5 6 7 8 9 10 P6 MODE 1: LSB 2: USB 3: CW 4: FM 5: AM 6: FSK (RTTY-LSB)
+
+        M R P1 P1 P1 P2 P2 P2 P2 P2           7: CW-R 8: PKT-L 9: FSK-R (RTTY-USB) A: PKT-FM
+
+        11 12 13 14 15 16 17 18 19 20         B: FM-N C: PKT-U
+
+                                       P7 0: VFO 1: Memory
+        P2 P2 P2 P3 P3 P3 P3 P3 P4 P5 P8 0: CTCSS "OFF" 1: CTCSS ENC/DEC
+                                                                                              2: CTCSS ENC
+
+        21 22 23 24 25 26 27 28 29 30 P9: Tone Number (See page 6: "CTCSS Tone Chart")
+
+        P6 P7 P8 P9 P9 P10 ;           P10 0: Simplex 1: Plus Shift  2: Minus Shift
+
+MS      METER SW
+
+Set     1 2 3 4 5 6 7 8 9 10 P1 0: PO
+
+Read    M S P1 ;                       1: MIC
+                                       2: IDD
+        1 2 3 4 5 6 7 8 9 10           3: SWR
+                                       4: COMP
+        MS ;
+
+Answer 1 2 3 4 5 6 7 8 9 10
+
+        M S P1 ;
+
+MW      MEMORY CHANNEL WRITE
+Set
+        1 2 3 4 5 6 7 8 9 10 P1 Memory Channel Number                       P2 Memory Channel Frequency (Hz)
+Read
+Answer  M W P1 P1 P1 P2 P2 P2 P2 P2 P3 Clarifier Direction +: Plus Shift, --: Minus Shift
+                                       Clarifier Offset: 0000 - 9999 (Hz)
+        11 12 13 14 15 16 17 18 19 20
+                                       P4 0: RX CLAR "OFF" 1: RX CLAR "ON"
+        P2 P2 P2 P3 P3 P3 P3 P3 P4 P5 P5 0: TX CLAR "OFF" 1: TX CLAR "ON"
+
+        21 22 23 24 25 26 27 28 29 30 P6 MODE 1: LSB 2: USB 3: CW 4: FM 5: AM 6: FSK (RTTY-LSB)
+
+        P6 P7 P8 P9 P9 P10 ;                  7: CW-R 8: PKT-L 9: FSK-R (RTTY-USB)            A: PKT-FM
+
+        1 2 3 4 5 6 7 8 9 10                  B: FM-N C: PKT-U
+
+                                       P7 0: (Fixed)
+
+                                       P8 0: CTCSS "OFF" 1: CTCSS ENC/DEC                     2: CTCSS ENC
+
+        1 2 3 4 5 6 7 8 9 10 P9: Tone Number (See page 6: "CTCSS Tone Chart")
+
+                                       P10 0: Simplex 1: Plus Shift  2: Minus Shift
+
+MX      MOX SET
+
+Set     1 2 3 4 5 6 7 8 9 10 P1 0: MOX "OFF"
+
+        M X P1 ;                       1: MOX "ON"
+
+Read    1 2 3 4 5 6 7 8 9 10
+
+        NX ;
+
+Answer 1 2 3 4 5 6 7 8 9 10
+
+        N X P1 ;
+
+NA      NARROW
+Set
+        1 2 3 4 5 6 7 8 9 10 P1 0: Main (VFO-A) Band Receiver
+Read
+        M A P1 P2 ;                    1: Sub (VFO-B) Band Receiver
+
+        1 2 3 4 5 6 7 8 9 10 P2 0: OFF
+                                       1: ON
+        N A P1 ;
+
+Answer 1 2 3 4 5 6 7 8 9 10
+
+        N A P1 P2 ;
+
+NB      NOISE BLANKER STATUS
+
+Set     1 2 3 4 5 6 7 8 9 10 P1 0: Main (VFO-A) Band Receiver
+
+        N B P1 P2 ;                    1: Sub (VFO-B) Band Receiver
+
+Read    1 2 3 4 5 6 7 8 9 10 P2 0: Noise Blanker "OFF"
+                                       1: Noise Blanker "ON"
+        N B P1 ;
+                                       2: Noise Blanker (Wide) "ON"
+
+Answer 1 2 3 4 5 6 7 8 9 10
+
+        N B P1 P2 ;
+
+NL      NOISE BLANKER LEVEL
+Set
+        1 2 3 4 5 6 7 8 9 10 P1 0: Main (VFO-A) Band Receiver
+Read
+        N L P1 P2 P2 P2 ;              1: Sub (VFO-B) Band Receiver
+
+        1 2 3 4 5 6 7 8 9 10 P2 000 - 255
+
+        N L P1 ;
+
+Answer 1 2 3 4 5 6 7 8 9 10
+
+        N L P1 P2 P2 P2 ;
+
+NR      NOISE REDUCTION
+Set
+        1 2 3 4 5 6 7 8 9 10 P1 0: Main Band (VFO-A) Receiver
+Read
+        N R P1 P2 ;                    1: Sub Band (VFO-B) Receiver
+
+        1 2 3 4 5 6 7 8 9 10 P2 0: Noise Reduction "OFF"
+                                       1: Noise Reduction "ON"
+        N R P1 ;
+
+Answer 1 2 3 4 5 6 7 8 9 10
+
+        N R P1 P2 ;
+
+Page 13                                FT DX 9000 SERIES CAT OPERATION REFERENCE
+        CAT (COMPUTER AIDED TRANSCEIVER) OPERATION
+
+                                 CONTROL COMMAND TABLES
+
+OI      OPPOSITE BAND INFORMATION
+Set
+        1 2 3 4 5 6 7 8 9 10 P1 Current Memory Channel                      P2 VFO-B Frequency (Hz)
+Read
+                                       P3 Clarifier Direction +: Plus Shift, --: Minus Shift
+Answer
+        1 2 3 4 5 6 7 8 9 10           Crarifier Offset: 0000 - 9999 (Hz)
+
+        OI ;                           P4 0: RX CLAR "OFF" 1: RX CLAR "ON"
+
+                                       P5 0: TX CLAR "OFF" 1: TX CLAR "ON"
+
+        1 2 3 4 5 6 7 8 9 10 P6 MODE 1: LSB 2: USB 3: CW 4: FM 5: AM 6: FSK (RTTY-LSB)
+
+        O I P1 P1 P1 P2 P2 P2 P2 P2            7: CW-R 8: PKT-L 9: FSK-R (RTTY-USB) A: PKT-FM
+
+        11 12 13 14 15 16 17 18 19 20          B: FM-N C: PKT-U
+
+                                       P7 0: VFO 1: Memory
+        P2 P2 P2 P3 P3 P3 P3 P3 P4 P5 P8 0: CTCSS "OFF" 1: CTCSS ENC/DEC
+                                                                                              2: CTCSS ENC
+
+        21 22 23 24 25 26 27 28 29 30 P9: Tone Number (See page 6: "CTCSS Tone Chart")
+
+        P6 P7 P8 P9 P9 P10 ;           P10 0: Simplex 1: Plus Shift  2: Minus Shift
+
+OS      OFFSET (REPEATER SHIFT)
+
+Set     1 2 3 4 5 6 7 8 9 10 P1 0: Main (VFO-A) Band
+
+        O S P1 P2 ;                    1: Sub (VFO-B) Band
+
+Read    1 2 3 4 5 6 7 8 9 10 P2 0: Simplex
+                                       1: Plus Shift
+        O S P1 ;
+                                       2: Minus Shift
+
+Answer 1 2 3 4 5 6 7 8 9 10 Ú: FM mode only
+
+        O S P1 P2 ;
+
+PA      PRE-AMP (IPO)
+
+Set     1 2 3 4 5 6 7 8 9 10 P1 0: Main (VFO-A) Band Receiver
+
+        P A P1 P2 ;                    1: Sub (VFO-B) Band Receiver
+
+Read    1 2 3 4 5 6 7 8 9 10 P2 0: IPO "ON"
+
+        P A P1 ;                       1: IPO "OFF"
+
+Answer 1 2 3 4 5 6 7 8 9 10
+
+        P A P1 P2 ;
+
+PB      PLAY BACK
+
+Set     1 2 3 4 5 6 7 8 9 10 P1 0: DVS P2 When P1=0                                           When P1=1
+
+        P B P1 P2 ;                    1: P.B          0: DVS (Playback Stop)                 0: P.B (Playback Stop)
+                                                       1: DVS (CH "1" Playback Start)         1: P.B (Playback Start)
+Read    1 2 3 4 5 6 7 8 9 10                           2: DVS (CH "2" Playback Start)
+                                                       3: DVS (CH "3" Playback Start)
+        P B P1 ;
+
+Answer 1 2 3 4 5 6 7 8 9 10                            4: DVS (CH "4" Playback Start)
+
+        P B P1 P2 ;                                    5: DVS (CH "5" Playback Start)
+
+PC      POWER CONTROL
+
+Set     1 2 3 4 5 6 7 8 9 10 P1 000 - 255
+
+        P C P1 P1 P1 ;
+
+Read    1 2 3 4 5 6 7 8 9 10
+
+        PC ;
+
+Answer 1 2 3 4 5 6 7 8 9 10
+
+        P C P1 P1 P1 ;
+
+PL      SPEECH PROCESSOR LEVEL
+
+Set     12345678                   9 10 P1 000 - 255
+                                   9 10
+        P L P1 P1 P1 ;             9 10
+
+Read    12345678
+
+        PL ;
+
+Answer 1 2 3 4 5 6 7 8
+
+        P L P1 P1 P1 ;
+
+PR      SPEECH PROCESSOR
+
+Set     1 2 3 4 5 6 7 8 9 10 P1 0: Speech Processor "OFF"
+
+        P R P1 ;                       1: Speech Processor "ON"
+
+Read    1 2 3 4 5 6 7 8 9 10
+
+        PR ;
+
+Answer 1 2 3 4 5 6 7 8 9 10
+
+        P R P1 ;
+
+PS      POWER SWITCH
+
+Set     1 2 3 4 5 6 7 8 9 10 P1 0: POWER "OFF"
+
+        P S P1 ;                       1: POWER "ON"
+
+Read    1 2 3 4 5 6 7 8 9 10
+
+        PS ;
+
+Answer 1 2 3 4 5 6 7 8 9 10
+
+        P S P1 ;
+
+FT DX 9000 SERIES CAT OPERATION REFERENCE                                                                   Page 14
+CAT (COMPUTER AIDED TRANSCEIVER) OPERATION
+
+QI                         CONTROL COMMAND TABLES
+Set
+      QMB STORE
+Read
+       1 2 3 4 5 6 7 8 9 10
+
+      QI ;
+
+       1 2 3 4 5 6 7 8 9 10
+
+Answer 1 2 3 4 5 6 7 8 9 10
+
+QR    QMB RECALL
+Set
+        1 2 3 4 5 6 7 8 9 10
+Read
+      QR ;
+
+        1 2 3 4 5 6 7 8 9 10
+
+Answer 1 2 3 4 5 6 7 8 9 10
+
+QS    QUICK SPLIT
+Set
+        1 2 3 4 5 6 7 8 9 10
+Read
+      QS ;
+
+        1 2 3 4 5 6 7 8 9 10
+
+Answer 1 2 3 4 5 6 7 8 9 10
+
+RA    RF ATTENUATOR
+
+Set   1 2 3 4 5 6 7 8 9 10 P1 0: Main (VFO-A) Band Receiver P2 0: OFF
+
+      R A P1 P2 ;             1: Sub (VFO-B) Band Receiver    1: 3 dB
+                                                              2: 6 dB
+Read  1 2 3 4 5 6 7 8 9 10                                    3: 12 dB
+                                                              4: 18 dB
+      R A P1 ;
+
+Answer 1 2 3 4 5 6 7 8 9 10
+
+      R A P1 P2 ;
+
+RC    CLAR CLEAR
+Set
+        1 2 3 4 5 6 7 8 9 10
+Read
+       RC ;
+
+        1 2 3 4 5 6 7 8 9 10
+
+Answer 1 2 3 4 5 6 7 8 9 10
+
+RD    CLAR MINUS OFFSET
+Set    1 2 3 4 5 6 7 8 9 10 P1 0000 - 9999 (Hz)
+       R D P1 P1 P1 P1 ;
+Read
+        1 2 3 4 5 6 7 8 9 10
+
+Answer 1 2 3 4 5 6 7 8 9 10
+
+RF    ROOFING FILTER
+
+Set   1 2 3 4 5 6 7 8 9 10 P1 0: Main (VFO-A) Band Receiver P3 1: 15 kHz
+
+      R F P1 P2 ;             1: Sub (VFO-B) Band Receiver    2: 6 kHz
+                                                              3: 3 kHz
+Read  1 2 3 4 5 6 7 8 9 10 P2 0: AUTO                         4: AUTO - 15 kHz
+                                                              5: AUTO - 6 kHz
+              R F P1 ;        1: 15 kHz                       6: AUTO - 3 kHz
+Answer 1 2 3 4 5 6 7 8 9 10   2: 6 kHz
+                              3: 3 kHz
+
+      R F P1 P3 ;
+
+RG    RF GAIN
+Set
+      1 2 3 4 5 6 7 8 9 10 P1 0: Main (VFO-A) Band Receiver
+Read
+      R G P1 P2 P2 P2 ;       1: Sub (VFO-B) Band Receiver
+
+      1 2 3 4 5 6 7 8 9 10 P2 000 - 255
+
+      R G P1 ;
+
+Answer 1 2 3 4 5 6 7 8 9 10
+
+      R G P1 P2 P2 P2 ;
+
+RI    RADIO INFORMATION
+
+Set   1 2 3 4 5 6 7 8 9 10 P1 0: Hi-SWR          P2 0: OFF
+                                                       1: ON
+                              1: MIC-EQ
+
+Read  1 2 3 4 5 6 7 8 9 10    2: CLASS-A
+                              3: REC
+      R I P1 ;                4: PLAY
+
+Answer 1 2 3 4 5 6 7 8 9 10   5: DUAL
+
+      R I P1 P2 ;
+
+Page 15                       FT DX 9000 SERIES CAT OPERATION REFERENCE
+      CAT (COMPUTER AIDED TRANSCEIVER) OPERATION
+
+                              CONTROL COMMAND TABLES
+
+RL    NOISE REDUCTION LEVEL
+Set
+      1 2 3 4 5 6 7 8 9 10 P1 0: Main (VFO-A) Band Receiver
+Read
+      R L P1 P2 P2 ;                  1: Sub (VFO-B) Band Receiver
+
+      1 2 3 4 5 6 7 8 9 10 P2 01 - 15
+
+      R L P1 ;
+
+Answer 1 2 3 4 5 6 7 8 9 10
+
+      R L P1 P2 P2 ;
+
+RM    READ METER
+
+Set   12345678                  9 10 P1 00: Current Main Meter                                    04: S Meter (Main)  11: VDD Meter
+                                                                                                                      12: MIC Meter
+                                      01: Current Sub Meter                                       05: S Meter (Sub)   13: BIAS Meter
+                                                                                                                      14: TEMP Meter
+Read  12345678                  9 10  02: Current VDD/BIAS Meter                                  06: COMP Meter
+                                           (Contest/MP versions)                                  07: ALC Meter       P2 000 - 255
+      R M P1 P1 ;
+                                      03: Current TEMP/SWR Meter 08: PO Meter
+
+Answer 1 2 3 4 5 6 7 8          9 10  (Contest/MP versions)                                       09: SWR Meter
+
+      R M P1 P1 P2 P2 P2 ;                                                                        10: ID Meter
+
+RO    ROTATOR
+
+Set   1 2 3 4 5 6 7 8 9 10 P1 0: OFF
+
+Read  R O P1 ;                        1: Counter Clockwise
+                                      2: Clockwise
+      1 2 3 4 5 6 7 8 9 10            3: SPEED 1 % DOWN
+                                      4: SPEED 1 % UP
+      RO ;
+
+Answer 1 2 3 4 5 6 7 8 9 10 P2 DIRECTION (0 - 450 degree)
+
+      R O P1 P2 P2 P2 P3 P3 P3 ; P3 SPEED (0 - 100 %)
+
+RS    RADIO STATUS
+Set
+      1 2 3 4 5 6 7 8 9 10 P1 0: NORMAL MODE
+Read                                                                                1: MENU MODE
+
+      1 2 3 4 5 6 7 8 9 10            2: MENU DATA READ (from CF Card)
+
+      RS ;
+
+Answer 1 2 3 4 5 6 7 8 9 10
+
+      R S P1 ;
+
+RT    CLAR
+
+Set   1 2 3 4 5 6 7 8 9 10 P1 0: RX Clarifier "OFF"
+
+      R T P1 ;                        1: RX Clarifier "ON"
+
+Read  1 2 3 4 5 6 7 8 9 10
+
+      RT ;
+
+Answer 1 2 3 4 5 6 7 8 9 10
+
+      R T P1 ;
+
+RU    RX CLARIFIER PLUS OFFSET  9 10 P1 0000 - 9999 (Hz)
+Set                             9 10
+       12345678
+Read
+       R U P1 P1 P1 P1 ;
+
+       12345678
+
+Answer 1 2 3 4 5 6 7 8 9 10
+
+SC    SCAN
+
+Set   12345678                  9 10 P1 0: Scan "OFF"
+
+      S C P1 ;                        1: Scan "ON" (Upward)
+
+Read  12345678                  9 10  2: Scan "ON" (Downward)
+
+      SC ;
+
+Answer 1 2 3 4 5 6 7 8          9 10
+
+      S C P1 ;
+
+SD    CW BREAK-IN DELAY TIME
+
+Set   12345678                  9 10 P1 0000: Full Break-in
+                                                   0001 - 5000 mS
+      S D P1 P1 P1 P1 ;
+                                9 10
+Read  12345678
+                                9 10
+      SD ;
+
+Answer 1 2 3 4 5 6 7 8
+
+      S D P1 P1 P1 P1 ;
+
+SF    SUB VFO-B KNOB FUNCTION
+
+Set   12345678                  9 10 P1 00: OFF (Read only)                                       05: BAND (Sub (VFO-B) Band)
+                                                                                                  06: MHz (Sub (VFO-B) Band)
+      S F P1 P1 ;                     01: BAND (Main (VFO-A) Band)                                07: FAST (Sub (VFO-B) Band)
+                                                                                                  08: A/B
+Read  12345678                  9 10  02: MHz (Main (VFO-A) Band)                                 09: CLAR
+                                      03: GRP                                                     10: MODE (Sub (VFO-B) Band)
+      SF ;
+                                      04: MCH
+
+Answer 1 2 3 4 5 6 7 8          9 10
+
+      S F P1 P1 ;
+
+FT DX 9000 SERIES CAT OPERATION REFERENCE                                                                             Page 16
+CAT (COMPUTER AIDED TRANSCEIVER) OPERATION
+
+SH    WIDTH               CONTROL COMMAND TABLES
+
+Set   123456             7 8 9 10 P1 0: Main (VFO-A) Band Receiver
+                                                          1: Sub (VFO-B) Band Receiver
+      S H P1 P2 P2 ;
+                         7 8 9 10 P2 00 (Counter Clockwise) - 31 (Clockwise), 16 (Center)
+Read  123456
+                         7 8 9 10
+      S H P1 ;
+
+Answer 1 2 3 4 5 6
+
+      S H P1 P2 P2 ;
+
+SM    S-METER READING
+
+Set   123456             7 8 9 10 P1 0: Main (VFO-A) Band S-meter
+                                                          1: Sub (VFO-B) Band S-meter
+Read  123456
+                         7 8 9 10 P2 000 - 255
+      S M P1 ;
+                         7 8 9 10
+Answer 1 2 3 4 5 6
+                         ;
+      S M P1 P2 P2 P2
+
+SQ    SQUELCLH LEVEL
+
+Set   123456             7 8 9 10 P1 0: Main (VFO-A) Band
+
+      S Q P1 P2 P2 P2    ;         1: Sub (VFO-B) Band
+
+Read  123456             7 8 9 10 P2 000 - 255
+
+      S Q P1 ;
+
+Answer 1 2 3 4 5 6       7 8 9 10
+
+      S Q P1 P2 P2 P2    ;
+
+SV    SWAP VFO           7 8 9 10
+Set                      7 8 9 10
+        123456
+Read
+       SV ;
+
+        123456
+
+Answer 1 2 3 4 5 6 7 8 9 10
+
+TS    TXW
+
+Set   1 2 3 4 5 6 7 8 9 10 P1 0: TXW "OFF"
+
+      T S P1 ;                     1: TXW "ON"
+
+Read  1 2 3 4 5 6 7 8 9 10
+
+      TS ;
+
+Answer 1 2 3 4 5 6 7 8 9 10
+
+      T S P1 ;
+
+TX    TX SET
+Set
+      1 2 3 4 5 6 7 8 9 10 P1 0: RADIO TX "OFF" CAT TX "OFF"
+Read
+      T X P1 ;                     1: RADIO TX "OFF" CAT TX "ON"
+                                   2: RADIO TX "ON" CAT TX "OFF" (Answer)
+      1 2 3 4 5 6 7 8 9 10
+
+      TX ;
+
+Answer 1 2 3 4 5 6 7 8 9 10
+
+      T X P1 ;
+
+UL    PLL UNLOCK STATUS
+
+Set   1 2 3 4 5 6 7 8 9 10 P1 0: PLL "Lock"
+
+                                   1: PLL "Unlock"
+
+Read  1 2 3 4 5 6 7 8 9 10
+
+      UL ;
+
+Answer 1 2 3 4 5 6 7 8 9 10
+
+      U L P1 ;
+
+UP    UP
+Set
+        1 2 3 4 5 6 7 8 9 10
+Read
+       UP ;
+
+        1 2 3 4 5 6 7 8 9 10
+
+Answer 1 2 3 4 5 6 7 8 9 10
+
+VD    VOX DELAY TIME
+
+Set   1 2 3 4 5 6 7 8 9 10 P1 0000 - 5000 mS (20 mS multiples)
+
+      V D P1 P1 P1 P1 ;
+
+Read  1 2 3 4 5 6 7 8 9 10
+
+      VD ;
+
+Answer 1 2 3 4 5 6 7 8 9 10
+
+      V D P1 P1 P1 P1 ;
+
+Page 17                            FT DX 9000 SERIES CAT OPERATION REFERENCE
+      CAT (COMPUTER AIDED TRANSCEIVER) OPERATION
+
+                         CONTROL COMMAND TABLES
+
+VF    VRF FILTER
+
+Set   123456789                10 P1 0: Main (VFO-A) Band Receiver       P3 +: Plus Shift
+                                           1: Sub (VFO-B) Band Receiver        -: Minus Shift
+      V F P1 P2 P3 P4 ;
+                               10 P2 0: OFF                              P4 0 - 9 (Step)
+Read  123456789                            1: ON
+                                           2: Default set                P5 000 - 255
+      V F P1;
+                               10                                        P6 0: VRF
+Answer 1 2 3 4 5 6 7 8 9                                                       1: TUNE
+
+      V F P1 P2 P5 P5 P5 P6 ;
+
+VG    VOX GAIN
+
+Set   1 2 3 4 5 6 7 8 9 10 P1 000 - 255
+
+      V G P1 P1 P1 ;
+
+Read  1 2 3 4 5 6 7 8 9 10
+
+      VG ;
+
+Answer 1 2 3 4 5 6 7 8 9 10
+
+      V G P1 P1 P1 ;
+
+VM    VFO-A TO MEMORY CHANNEL  9 10
+Set                            9 10
+       12345678
+Read
+       VM ;
+
+       12345678
+
+Answer 1 2 3 4 5 6 7 8 9 10
+
+VS    VFO SELECT
+
+Set   1 2 3 4 5 6 7 8 9 10 P1 0: VFO-A
+
+      V S P1 ;                       1: VFO-B
+
+Read  1 2 3 4 5 6 7 8 9 10
+
+      VS ;
+
+Answer 1 2 3 4 5 6 7 8 9 10
+
+      V S P1 ;
+
+VX    VOX STATUS
+
+Set   1 2 3 4 5 6 7 8 9 10 P1 0: VOX "OFF"
+
+      V X P1 ;                       1: VOX "ON"
+
+Read  1 2 3 4 5 6 7 8 9 10
+
+      VX ;
+
+Answer 1 2 3 4 5 6 7 8 9 10
+
+      V X P1 ;
+
+XT    TX CLAR
+
+Set   1 21 3 4 5 6 7 8 9 10 P1 0: TX CLAR "OFF"
+
+      X T P1 ;                       1: TX CLAR "ON"
+
+Read  1 2 3 4 5 6 7 8 9 10
+
+      XT ;
+
+Answer 1 2 3 4 5 6 7 8 9 10
+
+      X T P1 ;
+
+FT DX 9000 SERIES CAT OPERATION REFERENCE                                                      Page 18
+CAT (COMPUTER AIDED TRANSCEIVER) OPERATION
+
+Copyright 2008                                                                                                   EH010H121
+VERTEX STANDARD CO., LTD.
+All rights reserved        FT DX 9000 SERIES CAT OPERATION REFERENCE
+
+No portion of this manual
+may be reproduced without
+the permission of
+VERTEX STANDARD CO., LTD.
+

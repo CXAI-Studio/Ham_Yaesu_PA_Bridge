@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+
+# 打包产物
+build/
+dist/
+*.spec
+
+# 运行期生成
+config.json
+*.log
+
+# 官方 CAT 手册受版权保护，默认不入库。
+# 需要本地查看时把 PDF 放进 docs/<机型>/ 即可，测试与仿真器只依赖同目录的 FACTS_*.json。
+docs/**/*.pdf
+
+# 编辑器 / 系统
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

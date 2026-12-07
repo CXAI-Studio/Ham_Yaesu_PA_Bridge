@@ -1,0 +1,32 @@
+# 资料来源与版本（opensource 交叉验证用）
+
+## Hamlib
+- 仓库: https://github.com/Hamlib/Hamlib
+- 获取方式: `git clone --depth 1 https://github.com/Hamlib/Hamlib <tmp>`
+- Commit: `1b3fb4a6a30652c37a45b38cd766f5de515231b3`
+- 提交时间: Mon Sep 21 23:18:45 2026 +0200
+- 提交标题: `fix(newcat): reject invalid narrow filter values`
+- 归档副本（本目录 `src/hamlib/`）:
+  - `rigs/yaesu/ft9000.c`, `ft9000.h`      <- FTDX-9000 的 caps（注意：没有 ftdx9000.c）
+  - `rigs/yaesu/ftdx101.c`, `ftdx101.h`    <- FTDX-101D 的 caps + 共享宽度表
+  - `rigs/yaesu/ftdx101mp.c`               <- FTDX-101MP 的 caps
+  - `rigs/yaesu/newcat.c`, `newcat.h`      <- 两代机型共用的 newcat 协议引擎
+  - `rigs/yaesu/yaesu.c`                   <- 通用探测/通用串口设置
+  - `rigs/yaesu/level_gran_yaesu.h`
+  - `include/hamlib/riglist.h`             <- RIG_MODEL_FT9000 / FTDX101D / FTDX101MP / FT9000OLD
+
+## flrig（第二来源）
+- 仓库: https://github.com/w1hkj/flrig
+- 默认分支 master，Commit: `915d98c5781fc8a39b37699a23d63bea4a235451`
+- 提交时间: Mon May 15 07:09:30 2023 -0500，标题 `Version 2.0.0 * Update release`
+- 注意: 该仓库在本机 Windows 上 `git clone --depth 1` 后 checkout 失败（工作区文件缺失），
+  因此改用 `git show HEAD:<path>` 抽取单个文件，内容与 commit 一致。
+- 归档副本（本目录 `src/flrig/`）:
+  - `src/rigs/yaesu/FTdx9000.cxx`, `src/include/yaesu/FTdx9000.h`
+  - `src/rigs/yaesu/FTdx101D.cxx`, `src/include/yaesu/FTdx101D.h`
+    （flrig 2.0.0 中 101D/101MP 共用同一 backend 类 `RIG_FTdx101D`，未见独立 101MP 文件）
+
+## 未能取得/不适用
+- Hamlib 无 `rigs/yaesu/ftdx9000.c`；FTDX-9000 由 `ft9000.c` 提供（`model_name = "FTDX-9000"`，
+  另有 `ft9000Old_caps` / `"FTDX-9000 Old"`）。
+- 本会话 `web_search` 不可用；全部结论仅来自上述两份源码，未参考厂商 CAT 手册原文。

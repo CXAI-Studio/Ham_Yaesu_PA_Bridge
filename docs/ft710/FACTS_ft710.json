@@ -1,0 +1,102 @@
+{
+  "rig": "FT-710",
+  "manual": "FT-710_CAT_OM_ENG_2212-B.pdf (Yaesu CAT Operation Reference Manual, 版号 2212-B, 25 页)",
+  "id_answer": "0800",
+  "freq_digits": 9,
+  "freq_min_hz": 30000,
+  "freq_max_hz": 75000000,
+  "if_frame_len": 28,
+  "if_layout": {
+    "mem_channel": [2, 5],
+    "freq": [5, 14],
+    "clar_sign": 14,
+    "clar_offset": [15, 19],
+    "rx_clar": 19,
+    "tx_clar": 20,
+    "mode": 21,
+    "p7": 22,
+    "p8": 23,
+    "p9": [24, 26],
+    "shift": 26
+  },
+  "md_map": {
+    "0": "-",
+    "1": "LSB",
+    "2": "USB",
+    "3": "CW-U",
+    "4": "FM",
+    "5": "AM",
+    "6": "RTTY-L",
+    "7": "CW-L",
+    "8": "DATA-L",
+    "9": "RTTY-U",
+    "A": "DATA-FM",
+    "B": "FM-N",
+    "C": "DATA-U",
+    "D": "AM-N",
+    "E": "PSK",
+    "F": "DATA-FM-N"
+  },
+  "rm": {
+    "request": "RM%d;",
+    "answer_len": 10,
+    "answer_template": "RM%d%03d%03d;",
+    "index_map": {
+      "0": "P1=0 特殊形式：P2 返回 000-255 的当前表头读数，P3 固定 000",
+      "1": "S",
+      "2": "-",
+      "3": "COMP",
+      "4": "ALC",
+      "5": "PO",
+      "6": "SWR",
+      "7": "IDD",
+      "8": "VDD"
+    }
+  },
+  "fr": {
+    "set_len": null,
+    "answer_len": null,
+    "template": null
+  },
+  "sh": {
+    "answer_len": 7,
+    "template": "SH%01d%01d%02d;",
+    "range": [0, 23]
+  },
+  "is": {
+    "answer_len": 10,
+    "template": "IS%01d%01d%c%04d;",
+    "max_hz": 1200,
+    "step_hz": 20
+  },
+  "sq": [0, 100],
+  "ag": [0, 255],
+  "mg": [0, 100],
+  "pl": [0, 100],
+  "pc": [5, 100],
+  "ex_format": "EX%06d;",
+  "ai": "yes",
+  "ps": "yes",
+  "notes": [
+    "IF 版式按 PDF 第 15 页实测列位置得出：28 字节含结尾 ';'（= 'IF' 2 + P1 3 + P2 9 + P3 5 + P4 1 + P5 1 + P6 1 + P7 1 + P8 1 + P9 2 + P10 1 + ';' 1）。",
+    "任务模板中的 if_layout 示例下标（clar_sign 17、clar_offset [18,22]、rx_clar 22、tx_clar 23、mode 24、p7 25、p8 26、p9 [27,29]、shift 29）对应约 31 字节的帧，与 FT-710 手册不符；本文件按手册实测改正为：clar_sign 14、clar_offset [15,19]、rx_clar 19、tx_clar 20、mode 21、p7 22、p8 23、p9 [24,26]、shift 26、终止符 ';' 在 27。",
+    "freq_digits=9，范围 000030000-075000000 Hz（30 kHz - 75 MHz）；FA/FB 帧长 12 字节（'FA' + 9 位 + ';'），读命令 3 字节。",
+    "ID 只给固定值 0800：应答 7 字节 'ID0800;'，手册没有给机型字符串。",
+    "RM 的 P1 只有 1 位（PDF 第 20 页版面：R M P1 P2 P2 P2 P3 P3 P3 ';'），所以读命令是 4 字节 'RM<d>;'、应答 10 字节 'RM<d><3位><3位>;'；模板里的 'RM%02d;'（5 字节）和 'RM%02d%03d%03d;'（11 字节）与手册不符。",
+    "RM 索引表：1=S(Main)、2='-'(无)、3=COMP、4=ALC、5=PO、6=SWR、7=IDD、8=VDD。",
+    "MS（METER SW）的表头编号是 0=PO、1=COMP、2=ALC、3=VDD、4=ID、5=SWR，与 RM 的 1-8 编号体系不是一套，不能互相套用。",
+    "FR 不在 FT-710 命令表内（手册里 CLAR 用 CF、中继频差用 OS），故 fr 三项均为 null；收到 FR 应回 '?;'。",
+    "AG 范围是 000-255（不是 0-100），P1 固定 0。",
+    "PL 帧内只出现 P2（3 位，000=OFF、001-100），手册列出的 P1（001-100）并未出现在实际帧里；读为 'PL;'、应答 6 字节 'PL<3位>;'。",
+    "SH 应答 7 字节 'SH<P1><P2><2位>;'，P1/P2 固定 0，P3 范围 00-23（PDF 第 21 页 Table 3），不是 0-21；读命令 4 字节 'SH<P1>;'。",
+    "IS 应答 10 字节 'IS 0 0 <+/-> <4位>;'，P1/P2 固定 0，P3 是符号位，偏移 0-1200 Hz、20 Hz 步进；读命令 4 字节 'IS<P1>;'。",
+    "EX 实际是 'EX' + P1(2) + P2(2) + P3(2) 共 6 位菜单键 + P4（位数随菜单项变化，见 Table 2）+ ';'；ex_format 里的 'EX%06d;' 只描述 6 位键的读帧（9 字节）。",
+    "IF / MR / MW 三种帧都是 28 字节且字段版式相同（MR、MW 用 P0 表示通道号）；MW 只能写、无读、无应答，MR 只有读。",
+    "命令大小写不敏感（手册：You may use either lower or upper case characters）。",
+    "IF 的 P1：000=VFO/MT/QMB，001-099=存储通道，P1L-P9U=PMS，5xx=5MHz 波段，EMG=紧急信道；P7：0=VFO 1=Memory 2=Memory Tune 3=QMB 4=- 5=PMS。",
+    "手册未规定 clarifier 偏移为 0 时 P3 用 '+' 还是 '−'，仿真器统一输出 '+'。",
+    "AI 可分别对 CAT-1 / CAT-2 / CAT-3 设置（手册 AI 注），CAT-3 即 TUNER/LINEAR 口的 RS-232C 电平串口，故 ai=yes。",
+    "PS 是 Set/Read/Answer 都有的常规命令（'PS1;'），故 ps=yes。",
+    "注意 FT-710 的 'FT' 命令是 FUNCTION TX（主/副波段发射），不是其它机型上的 TX clarifier；'CF' 才是 clarifier。"
+  ]
+}

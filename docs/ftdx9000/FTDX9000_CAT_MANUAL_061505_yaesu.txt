@@ -1,0 +1,1104 @@
+                                             NOTE
+
+              FTDX9000
+
+                CAT OPERATION
+
+                 REFERENCE BOOK
+
+FTDX9000 OPERATING MANUAL
+CAT (COMPUTER AIDED TRANSCEIVER) OPERATION
+
+               OVERVIEW                                           CONTROL COMMAND
+
+The CAT (Computer Aided Transceiver) System in           A computer control command is composed of an al-
+the FTDX9000 provides control of frequency, VFO,         phabetical command, various parameters, and the
+memory, and other settings such as dual-channel          terminator that signals the end of the control com-
+memories and diversity reception using an external       mand.
+personal computer. This allows multiple control op-
+erations to be fully automated as single mouse clicks    Example: Set the main band (VFO-A) frequency to
+or keystroke operations on the computer keyboard.        14.250000 MHz.
+
+The FTDX9000 has a built-in level converter, allowing    FA  14250000 ;
+direct connection from the rear-panel CAT jack to the
+serial port of your computer without the need of any     Command Parameter Terminator
+external boxes. You will need a serial cable for con-
+nection to the RS-232C (serial or COM port) connec-      There is three for the FTDX9000 Command as shown
+tor on your computer. Purchase a standard serial         below:
+cable (not the so-called "null modem" type), ensur-
+ing it has the correct gender and number of pins         Set command: Set a particular condition
+(some serial COM port connectors use a 9-pin rather                                              (to the FTDX9000)
+than 25-pin configuration). If your computer uses a
+custom connector, you may have to construct the          Read command: Reads an answer
+cable. In this case, refer to the technical documenta-                                        (from the FTDX9000)
+tion supplied with your computer for correct data con-
+nection.                                                 Answer command: Transmits a condition
+                                                                                              (from the FTDX9000)
+Vertex Standard does not produce CAT System op-
+erating software due to the wide variety of personal     For example, note the following in the case of the FA
+computers and operating systems in use today. How-       command (Set the main band (VFO-A) frequency):
+ever, the information provided in this chapter explains
+the serial data structure and opcodes used by the        To set the main band (VFO-A) frequency to
+CAT system. This information, along with the short       14.250000 MHz, the following command is sent
+programming examples, is intended to help you start      from the computer to the transceiver:
+writing programs on your own. As you become more
+familiar with CAT operation, you can customize pro-          "FA14250000;" (Set command)
+grams later on for your operating needs and discover     To read the main band (VFO-A) frequency, the
+the true operating potential of this system.             following command is sent from the computer to
+                                                         the transceiver:
+
+                                                             "FA;" (Read command)
+                                                         When the Read command above has been sent,
+                                                         the following command is returned to the com-
+                                                         puter:
+
+                                                             "FA14250000;" (Answer command)
+
+                                                             COM 1
+
+        CAT
+
+Page 1       RS-232C "Straght" Cable
+
+                                  FTDX9000 OPERATING MANUAL
+CAT (COMPUTER AIDED TRANSCEIVER) OPERATION
+
+                                      CONTROL COMMAND
+
+Alphabetical Commands                                   For example, when correct parameter is "IS0+1000"
+                                                        (IF SHIFT):
+A command consists of 2 alphabetical characters.
+
+You may use either lower or upper case characters.          IS01000;
+The commands available for this transceiver are listed          Not enough parameters specified (No direc-
+in the "PC Control Command Tables" on the follow-               tion (+) given for the IF shift)
+ing pages.
+                                                            IS0+100;
+Parameters                                                      Not enough digits (Only three frequency digits
+                                                                given)
+Parameters are used to specify information neces-
+sary to implement the desired command.                      IS0_+_1000;
+                                                                Unnecessary characters between parameters
+The parameters to be used for each command are
+predetermined. The number of digits assigned to each        IS0+10000;
+parameter is also predetermined. Refer to the "Con-             Too many digits (Five frequency digits given)
+trol Command List" and the "Control Command
+Tables" to configure the appropriate parameters.        Note: If a particular parameter is not applicable to
+                                                        the FTDX9000, the parameter digits should be filled
+When configuring parameters, be careful not to make     using any character except the ASCII control codes
+the following mistakes.                                 (00 to 1Fh) and the terminator (;).
+
+                                                        Terminator
+
+                                                        To signal the end of a command, it is necessary to
+                                                        use a semicolon (;). The digit where this special char-
+                                                        acter must appear differs depending on the command
+                                                        used.
+
+                                      CONTROL COMMAND LIST
+
+COMMAND                    FUNCTION   SET READ ANS. COMMAND             FUNCTION       SET READ ANS.
+   AC    Antenna Tuner Control                                                          OOO
+   AG    AF GAIN                      OOO               NB Noise Blanker Set            OOO
+   AN    Antenna Select                                                                 OOO
+   BC    Auto NOTCH Status            OOO               NL Noise Blanker Level          XOO
+   BD    BAND DOWN                                                                      OOO
+   BP    Manual NOTCH Filter          OOO               NR Noise Reduction Status       OOO
+   BU    BAND UP                                                                        OOO
+   BY    BUSY Indicator Status        OOO               OI Sub Band (VFO-B) Status      OOO
+   CH    Memory Channel Up/Down                                                         OOO
+   CN    CTCSS Tone Frequency         OXX               OS Repeater Shift               OOO
+   CT    CTCSS Status                                                                   OXX
+   DA    Dimmer Set                   OOO               PA IPO Status                   OXX
+   DN    Microphone "DWN" Button                                                        OXX
+   DP    TFT Display Set              OXX               PB Voice Memory Status          OXX
+   FA    Main Band (VFO-A) Frequency                                                    OOO
+   FB    Sub Band (VFO-B) Frequency   XOO               PC TX Power Level               OOO
+   FR    Receiver Status                                                                OOO
+   FT    Transmitter Status           OXX               PL RF Speech Processor Level    OXX
+   GT    AGC Status                                                                     OOO
+   IF    Main Band (VFO-A) Status     OOO               PR RF Speech Processor Status   OOO
+   IS    IF SHIFT                                                                       OOO
+   KM    Keyer Memory                 OOO               QI QMB Store                    XOO
+   KS    Keyer Speed                                                                    OOO
+   KY    CW Keying                    OOO               QR QMB Recall                   OOO
+   LK    DIAL Lock Status                                                               XOO
+   MC    Memory Channel Set           OXX               RC RX Clarifier Offset Clear    OXX
+   MD    Operating Mode                                                                 OOO
+   MG    MIC Gain                     OOO               RD RX Clarifier Minus Offset    OOO
+   ML    Monitor Level                                                                  OOO
+   MR    Memory Channel Read          OOO               RG RF Gain                      OOO
+   MW    Memory Channel Write
+                                      OOO               RL Noise Reduction Level            Page 2
+
+                                      OOO               RT RX Clarifier Status
+
+                                      OOO               RU RX Clarifier Plus Offset
+
+                                      OOO               SC SCAN Status
+
+                                      XOO               SD CW Break-in Delay Time
+
+                                      OOO               SH WIDTH Status
+
+                                      OOO               SM S-meter Reading
+
+                                      OOO               SQ Squelch Level
+
+                                      OXX               TX TX Status
+
+                                      OOO               UL PLL Unlock Status
+
+                                      OOO               UP Microphone "UP" Button
+
+                                      OOO               VD VOX Delay Time
+
+                                      OOO               VG VOX Gain
+
+                                      OOO               VX VOX Status
+
+                                      XOO               XT TX Clarifier Status
+
+                                      OXX
+
+FTDX9000 OPERATING MANUAL
+CAT (COMPUTER AIDED TRANSCEIVER) OPERATION
+
+                                   CONTROL COMMAND TABLES
+
+AC      Antenna Tuner Control   7 8 9 10 P1 (Set)      (Answer)
+Set
+         123456                           0: Tuner "OFF" 0: Tuner "OFF"
+Read
+         A C P1 ;               7 8 9 10  1: Tuner "ON" 1: Tuner "ON"
+Answer                                    2: Tuning Start
+         123456
+                                7 8 9 10
+         AC ;
+
+         123456
+
+         A C P1 ;
+
+AG      AF GAIN
+
+Set     123456                  7 8 9 10 P1 0: Main Band (VFO-A) Receiver
+
+        A G P1 P2 P2 P2         ;         1: Sub Band (VFO-B) Receiver
+
+Read    123456                  7 8 9 10 P2 000 - 255
+
+        A G P1 ;                          : Contest version is ignored the P1 command.
+
+Answer 1 2 3 4 5 6              7 8 9 10  Allways set to "0."
+
+        A G P1 P2 P2 P2         ;
+
+AN      Antenna Select
+
+Set     123456                  7 8 9 10 P1 0: Main Band (VFO-A) P2 (Set) 1: ANT "1" P2 (Answer) 1: ANT "1," ANT "RX" "OFF"
+
+        A N P1 P2 ;                       1: Sub Band (VFO-B)                         2: ANT "2"                      2: ANT "2," ANT "RX" "OFF"
+
+Read                                                                                  3: ANT "3"                      3: ANT "3," ANT "RX" "OFF"
+
+        123456                  7 8 9 10                                              4: ANT "4"                      4: ANT "4," ANT "RX" "OFF"
+
+        A N P1 ;                                                                      5: ANT "RX"                     5: ANT "1," ANT "RX" "ON"
+
+Answer 1 2 3 4 5 6              7 8 9 10                                                                              6: ANT "2," ANT "RX" "ON"
+                                                                                                                      7: ANT "3," ANT "RX" "ON"
+
+        A N P1 P2 ;                                                                                                   8: ANT "4," ANT "RX" "ON"
+
+BC      Auto NOTCH Status
+
+Set     123456                  7 8 9 10 P1 0: Main Band (VFO-A)
+                                                                 1: Sub Band (VFO-B)
+        B C P1 P2 ;
+                                7 8 9 10 P2 0: Auto Notch "OFF"
+Read    123456                                                   1: Auto Notch "ON"
+
+        B C P1 ;                7 8 9 10
+
+Answer 1 2 3 4 5 6
+
+        B C P1 P2 ;
+
+BD      BAND DOWN               7 8 9 10 P1 0: Main Band (VFO-A)
+Set                                                              1: Sub Band (VFO-B)
+         123456
+Read                            7 8 9 10
+         B D P1 ;
+
+         123456
+
+Answer 1 2 3 4 5 6 7 8 9 10
+
+BP      Manual NOTCH Filter
+
+Set     1 2 3 4 5 6 7 8 9 10 P1 0: Main Band (VFO-A)
+Read
+        B P P1 P2 P2 P2 ;                 1: Sub Band (VFO-B)
+
+        1 2 3 4 5 6 7 8 9 10 P2 000: Manual NOTCH "OFF"
+                                          001 - 300: NOTCH Frequency (x10 Hz), NOTCH "ON"
+        B P P1 ;
+
+Answer 1 2 3 4 5 6 7 8 9 10
+
+        B P P1 P2 P2 P2 ;
+
+BU      BAND UP
+Set
+        1 2 3 4 5 6 7 8 9 10 P1 0: Main Band (VFO-A)
+Read
+        B U P1 ;                          1: Sub Band (VFO-B)
+
+        1 2 3 4 5 6 7 8 9 10
+
+Answer 1 2 3 4 5 6 7 8 9 10
+
+BY      BUSY Indicator Status
+
+Set     1 2 3 4 5 6 7 8 9 10 P1 0: Main Band (VFO-A) BUSY "OFF"
+Read                                                                                  1: Main Band (VFO-A) BUSY "ON"
+
+        1 2 3 4 5 6 7 8 9 10 P2 0: Sub Band (VFO-B) BUSY "OFF"
+                                                                                      1: Sub Band (VFO-B) BUSY "ON"
+
+        BY ;
+
+Answer 1 2 3 4 5 6 7 8 9 10
+
+        B Y P1 P2 ;
+
+CH      Memory Channel Up/Down
+Set
+        1 2 3 4 5 6 7 8 9 10 P1 0: Memory Channel "UP"
+Read
+        C H P1 ;                          1: Memory Channel "DOWN"
+
+        1 2 3 4 5 6 7 8 9 10
+
+Answer 1 2 3 4 5 6 7 8 9 10
+
+Page 3                                                                                FTDX9000 OPERATING MANUAL
+        CAT (COMPUTER AIDED TRANSCEIVER) OPERATION
+
+                              CONTROL COMMAND TABLES
+
+CN      CTCSS Tone Frequency
+
+Set     1 2 3 4 5 6 7 8 9 10 P1 0: Main Band (VFO-A)
+Read
+        C N P1 P2 P2 ;           1: Sub Band (VFO-B)
+
+        1 2 3 4 5 6 7 8 9 10 P2 0 - 49: Tone Frequency Number (See Table 1)
+
+        C N P1 ;
+
+Answer 1 2 3 4 5 6 7 8 9 10
+
+        C N P1 P2 P2 ;
+
+CT      CTCSS Status
+
+Set     1 2 3 4 5 6 7 8 9 10 P1 0: Main Band (VFO-A)
+
+        C T P1 P2 ;              1: Sub Band (VFO-B)
+
+Read    1 2 3 4 5 6 7 8 9 10 P2 0: CTCSS "OFF"
+                                 1: CTCSS ENC/DEC "ON"
+        C T P1 ;
+                                 2: CTCSS ENC "ON"
+
+Answer 1 2 3 4 5 6 7 8 9 10
+
+        C T P1 P2 ;
+
+DA      Dimmer Set
+
+Set     1 2 3 4 5 6 7 8 9 10 P1 00 - 15: TFT (for D version) or LCD (for Contest version) Backlight Brightness Level
+
+        D A P1 P1 P2 P2 ;        P2 00 - 15: Meter Brightness Level
+
+Read    1 2 3 4 5 6 7 8 9 10
+
+        DA ;
+
+Answer 1 2 3 4 5 6 7 8 9 10
+
+        D A P1 P1 P2 P2 ;
+
+DN      Microphone "DWN" Button
+Set
+         1 2 3 4 5 6 7 8 9 10
+Read
+         DN ;
+
+         1 2 3 4 5 6 7 8 9 10
+
+Answer 1 2 3 4 5 6 7 8 9 10
+
+DP      TFT Display Set
+
+Set     1 2 3 4 5 6 7 8 9 10 P1 0: World Clock Display                         : This command does not acti-
+                                                                                 vates when the Data Manage-
+Read    D P P1 ;                 1: Band Scope Display                           ment Unit is not supplied on the
+                                 2: AF Oscilloscope/Spectrum Analyzer Display    Contest version.
+        1 2 3 4 5 6 7 8 9 10     3: Log Book Display
+                                 4: Temperature/SWR Display
+        DP ;
+
+Answer 1 2 3 4 5 6 7 8 9 10      5: Rotator Display
+
+        D P P1 ;                 6: Memory Channel List Display
+
+FA      Main Band (VFO-A) Frequncy
+Set      1 2 3 4 5 6 7 8 9 10 P1 0030000 - 60000000 (Hz)
+         F A P1 P1 P1 P1 P1 P1 P1 P1
+Read
+Answer   11 12 13 14 15 16 17 18 19 20
+
+         ;
+
+         1 2 3 4 5 6 7 8 9 10
+
+         FA ;
+
+         1 2 3 4 5 6 7 8 9 10
+
+         F A P1 P1 P1 P1 P1 P1 P1 P1
+
+         11 12 13 14 15 16 17 18 19 20
+
+         ;
+
+FB      Sub Band (VFO-B) Frequncy
+Set      1 2 3 4 5 6 7 8 9 10 P1 00300000 - 60000000 (Hz)
+         F B P1 P1 P1 P1 P1 P1 P1 P1
+Read
+Answer   11 12 13 14 15 16 17 18 19 20
+
+         ;
+
+         1 2 3 4 5 6 7 8 9 10
+
+         FB ;
+
+         1 2 3 4 5 6 7 8 9 10
+
+         F B P1 P1 P1 P1 P1 P1 P1 P1
+
+         11 12 13 14 15 16 17 18 19 20
+
+         ;
+
+                              TABLE 1 (CTCSS TONE CHART)
+
+        00 67.0 Hz 09 91.5 Hz 18 123.0 Hz 27 162.2 Hz 36 189.9 Hz 45 229.1 Hz
+
+        01 69.3 Hz 10 94.8 Hz 19 127.3 Hz 28 165.5 Hz 37 192.8 Hz 46 233.6 Hz
+
+        02 71.9 Hz 11 97.4 Hz 20 131.8 Hz 29 167.9 Hz 38 196.6 Hz 47 241.8 Hz
+
+        03 74.4 Hz 12 100.0 Hz 21 136.5 Hz 30 171.3 Hz 39 199.5 Hz 48 250.3 Hz
+
+        04 77.0 Hz 13 103.5 Hz 22 141.3 Hz 31 173.8 Hz 40 203.5 Hz 49 254.1 Hz
+
+        05 79.7 Hz 14 107.2 Hz 23 146.2 Hz 32 177.3 Hz 41 206.5 Hz ---         ---
+
+        06 82.5 Hz 15 110.9 Hz 24 151.4 Hz 33 179.9 Hz 42 210.7 Hz ---         ---
+
+        07 85.4 Hz 16 114.8 Hz 25 156.7 Hz 34 183.5 Hz 43 218.1 Hz ---         ---
+
+        08 88.5 Hz 17 118.8 Hz 26 159.8 Hz 35 186.2 Hz 44 225.7 Hz ---         ---
+
+FTDX9000 OPERATING MANUAL                                                           Page 4
+CAT (COMPUTER AIDED TRANSCEIVER) OPERATION
+
+                                  CONTROL COMMAND TABLES
+
+FR      Receiver Status
+
+Set     1 2 3 4 5 6 7 8 9 10 D version
+Read
+        F R P1 ;                         P1 0: Main Band (VFO-A) Receiver: RX, Sub Band (VFO-B) Receiver: "OFF"
+                                             1: Main Band (VFO-A) Receiver: Mute, Sub Band (VFO-B) Receiver: "OFF"
+
+        1 2 3 4 5 6 7 8 9 10             2: Main Band (VFO-A) Receiver: RX, Sub Band (VFO-B) Receiver: RX
+
+        FR ;                                     3: Main Band (VFO-A) Receiver: Mute, Sub Band (VFO-B) Receiver: RX
+                                         Contest version
+Answer 1 2 3 4 5 6 7 8 9 10 P1 0: VFO-A: RX, VFO-B: "OFF"
+                                                                              1: VFO-A: RX, VFO-B: "OFF"
+
+        F R P1 ;                         2: VFO-A: "OFF", VFO-B: "RX"         3: VFO-A: "OFF", VFO-B: "RX"
+
+FT      Transmitter Status
+
+Set     1 2 3 4 5 6 7 8 9 10 P1 0: Main Band (VFO-A) Transmitter: TX
+
+        F T P1 ;                         1: Sub Band (VFO-B) Transmitter: TX
+
+Read    1 2 3 4 5 6 7 8 9 10
+
+        FT ;
+
+Answer 1 2 3 4 5 6 7 8 9 10
+
+        F T P1 ;
+
+GT      AGC Status
+
+Set     1 2 3 4 5 6 7 8 9 10 P1 0: Main Band (VFO-A)                   : Contest version is ignored the P1 command.
+                                                                         Allways set to "0."
+        G T P1 P2 ;                      1: Sub Band (VFO-B)
+
+Read    1 2 3 4 5 6 7 8 9 10 P2 0: AGC "OFF"
+                                         1: AGC "FAST"
+        G T P1 ;
+                                         2: AGC "MID"
+
+Answer 1 2 3 4 5 6 7 8 9 10              3: AGC "SLOW"
+
+        G T P1 P2 ;                      4: AGC "AUTO"
+
+IF      Main Band (VFO-A) Status
+Set
+        1 2 3 4 5 6 7 8 9 10 P1 Current Memory Channel                 P2 VFO-A Frequency (Hz)
+Read
+                                         P3 Clarifier Direction +: Plus Shift, --: Minus Shift
+Answer
+        1 2 3 4 5 6 7 8 9 10 P4 Clarifier Offset: 0000 - 9999 (Hz)
+                                         P5 0: RX CLAR "OFF" 1: RX CLAR "ON"
+        IF;
+                                         P6 0: TX CLAR "OFF" 1: TX CLAR "ON"
+
+        1 2 3 4 5 6 7 8 9 10 P7 MODE 1: LSB 2: USB 3: CW 4: FM 5: AM 6: FSK (RTTY-LSB)
+
+        I F P1 P1 P1 P2 P2 P2 P2 P2                 7: CW-R 8: PKT-L 9: FSK-R (RTTY-USB)           A: PKT-FM
+
+        11 12 13 14 15 16 17 18 19 20               B: FM-N C: PKT-U D: AM-N
+
+                                         P8 0: VFO  1: Memory
+        P2 P2 P2 P3 P4 P4 P4 P4 P5 P6 P9 0: CTCSS "OFF" 1: CTCSS ENC/DEC 2: CTCSS ENC
+
+        21 22 23 24 25 26 27 28 29 30 P10: Tone Number (See Table 1)
+
+        P7 P8 P9 P10 P10 P11 ;           P11 0: Simplex 1: Plus Shift  2: Minus Shift
+
+IS      IF SHIFT
+
+Set     123456789                 10 P1 0: Main Band (VFO-A)                  : Contest version is ignored the P1 command.
+
+        I S P1 P2 P3 P3 P3 P3 ;          1: Sub Band (VFO-B)                  Allways set to "0."
+
+Read    123456789                 10 P2 Shift Direction +: Plus, --: Minus
+                                        P3 0000 - 1000 (Hz) (20 Hz multiple)
+        I S P1 ;
+
+Answer 1 2 3 4 5 6 7 8 9          10
+
+        I S P1 P2 P3 P3 P3 P3 ;
+
+KM      Keyer Memory
+
+Set     1 2 3 4 5 6 7 ~ 53 ** P1 1 - 5 : Keyer Memory Channel Number
+
+        K M P1 P2 P2 P2 P2 ~ P2 ; P2 Message Characters (up to 50 characters)
+
+Read    1 2 3 4 5 6 7 8 9 10
+
+        K M P1 ;
+
+Answer 1 2 3 4 5 6 7 ~ 53 **
+
+              K M P1 P2 P2 P2 P2 ~ P2 ;
+
+KS      Keyer Speed
+
+Set     1 2 3 4 5 6 7 8 9 10 P1 004 - 060 (WPM)
+
+        K S P1 P1 P1 ;
+
+Read    1 2 3 4 5 6 7 8 9 10
+
+        KS ;
+
+Answer 1 2 3 4 5 6 7 8 9 10
+
+        K S P1 P1 P1 ;
+
+Page 5                                                                 FTDX9000 OPERATING MANUAL
+        CAT (COMPUTER AIDED TRANSCEIVER) OPERATION
+
+                                CONTROL COMMAND TABLES
+
+KY      CW Keying
+
+Set     1 2 3 4 5 6 7 8 9 10 P1 1: Keyer Memory "1" Playback                2: Keyer Memory "2" Playback
+                                                                            4: Keyer Memory "4" Playback
+Read    K Y P1 ;                       3: Keyer Memory "3" Playback
+                                       5: Keyer Memory "5" Playback         7: Message Keyer "2" Playback
+        1 2 3 4 5 6 7 8 9 10           6: Message Keyer "1" Playback        9: Message Keyer "4" Playback
+
+                                       8: Message Keyer "3" Playback
+
+Answer 1 2 3 4 5 6 7 8 9 10            A: Message Keyer "5" Playback
+
+LK      DIAL Lock Status
+
+Set     1 2 3 4 5 6 7 8 9 10 P1 0: DIAL Lock "OFF"
+
+        L K P1 ;                       1: DIAL Lock "ON"
+
+Read    1 2 3 4 5 6 7 8 9 10
+
+        LK ;
+
+Answer 1 2 3 4 5 6 7 8 9 10
+
+        L K P1 ;
+
+MC      Memory Channel Set
+
+Set     1 2 3 4 5 6 7 8 9 10 P1 000 - 117: Memory Channel Number
+Read
+        M C P1 P1 P1 ;                            000 - 099: Regular Memory Channel                    118: U51 (60 m band CH "1")
+                                                  100: P1L
+        1 2 3 4 5 6 7 8 9 10                      101: P1U                                             112: U55 (60 m band CH "5")
+                                                  ~                                                    ??? (Answer): Invalid Channel
+        MC ;                                                                                          ~
+
+Answer 1 2 3 4 5 6 7 8 9 10                       116: P9L
+
+        M C P1 P1 P1 ;                            117: P9U
+
+MD      Operating Mode
+
+Set     1 2 3 4 5 6 7 8 9 10 P1 0: Main Band (VFO-A)
+
+        M D P1 P2 ;                    1: Sub Band (VFO-B)
+
+Read    1 2 3 4 5 6 7 8 9 10 P2 MODE 1: LSB 2: USB 3: CW 4: FM 5: AM 6: FSK (RTTY-LSB)
+                                                  7: CW-R 8: PKT-L 9: FSK-R (RTTY-USB) A: PKT-FM
+        M D P1 ;
+                                                  B: FM-N C: PKT-U D: AM-N
+
+Answer 1 2 3 4 5 6 7 8 9 10
+
+        M D P1 P2 ;
+
+MG      MIC Gain
+
+Set     1 2 3 4 5 6 7 8 9 10 P1 000 - 255
+
+        M G P1 P1 P1 ;
+
+Read    1 2 3 4 5 6 7 8 9 10
+
+        MG ;
+
+Answer 1 2 3 4 5 6 7 8 9 10
+
+        M G P1 P1 P1 ;
+
+ML      Monitor Level
+
+Set     1 2 3 4 5 6 7 8 9 10 P1 000 - 255
+
+        M L P1 P1 P1 ;
+
+Read    1 2 3 4 5 6 7 8 9 10
+
+        ML ;
+
+Answer 1 2 3 4 5 6 7 8 9 10
+
+        M L P1 P1 P1 ;
+
+MR      Memory Channel Read
+Set
+        1 2 3 4 5 6 7 8 9 10 P1 Memory Channel Number                       P2 Memory Channel Frequency (Hz)
+Read
+                                       P3 Clarifier Direction +: Plus Shift, --: Minus Shift
+Answer
+        1 2 3 4 5 6 7 8 9 10 P4 Clarifier Offset: 0000 - 9999 (Hz)
+                                       P5 0: RX CLAR "OFF" 1: RX CLAR "ON"
+        M R P1 P1 P1 ;
+                                       P6 0: TX CLAR "OFF" 1: TX CLAR "ON"
+
+        1 2 3 4 5 6 7 8 9 10 P7 MODE 1: LSB 2: USB 3: CW 4: FM 5: AM 6: FSK (RTTY-LSB)
+
+        M R P1 P1 P1 P2 P2 P2 P2 P2               7: CW-R 8: PKT-L 9: FSK-R (RTTY-USB)                   A: PKT-FM
+
+        11 12 13 14 15 16 17 18 19 20             B: FM-N C: PKT-U D: AM-N
+
+                                       P8 0: VFO  1: Memory
+        P2 P2 P2 P3 P4 P4 P4 P4 P5 P6 P9 0: CTCSS "OFF" 1: CTCSS ENC/DEC 2: CTCSS ENC
+
+        21 22 23 24 25 26 27 28 29 30 P10: Tone Number (See Table 1)
+
+        P7 P8 P9 P10 P10 P11 ;         P11 0: Simplex 1: Plus Shift   2: Minus Shift
+
+FTDX9000 OPERATING MANUAL                                                                                           Page 6
+CAT (COMPUTER AIDED TRANSCEIVER) OPERATION
+
+                                 CONTROL COMMAND TABLES
+
+MW      Memory Channel Write
+Set
+        1 2 3 4 5 6 7 8 9 10 P1 Memory Channel Number                       P2 Memory Channel Frequency (Hz)
+Read
+Answer  M W P1 P1 P1 P2 P2 P2 P2 P2 P3 Clarifier Direction +: Plus Shift, --: Minus Shift
+        11 12 13 14 15 16 17 18 19 20 P4 Clarifier Offset: 0000 - 9999 (Hz)
+
+                                                                                 P5 0: RX CLAR "OFF" 1: RX CLAR "ON"
+        P2 P2 P2 P3 P4 P4 P4 P4 P5 P6 P6 0: TX CLAR "OFF" 1: TX CLAR "ON"
+
+        21 22 23 24 25 26 27 28 29 30 P7 MODE 1: LSB 2: USB 3: CW 4: FM 5: AM 6: FSK (RTTY-LSB)
+
+        P7 P8 P9 P10 P10 P11 ;                    7: CW-R 8: PKT-L 9: FSK-R (RTTY-USB)                                A: PKT-FM
+
+        1 2 3 4 5 6 7 8 9 10                      B: FM-N C: PKT-U D: AM-N
+
+                                       P8 0: (Fixed)
+
+                                       P9 0: CTCSS "OFF" 1: CTCSS ENC/DEC 2: CTCSS ENC
+
+        1 2 3 4 5 6 7 8 9 10 P10: Tone Number (See Table 1)
+
+                                       P11 0: Simplex 1: Plus Shift   2: Minus Shift
+
+NB      Noise Blanker Status
+
+Set     1 2 3 4 5 6 7 8 9 10 P1 0: Main Band (VFO-A) Receiver
+
+        N B P1 P2 ;                    1: Sub Band (VFO-B) Receiver
+
+Read    1 2 3 4 5 6 7 8 9 10 P2 0: Noise Blanker "OFF"
+                                       1: Noise Blanker "ON"
+        N B P1 ;
+                                       2: Noise Blanker (Wide) "ON"
+
+Answer 1 2 3 4 5 6 7 8 9 10
+
+        N B P1 P2 ;
+
+NL      Noise Blanker Level
+
+Set     1 2 3 4 5 6 7 8 9 10 P1 0: Main Band (VFO-A) Receiver
+Read
+        N L P1 P2 P2 P2 ;              1: Sub Band (VFO-B) Receiver
+
+        1 2 3 4 5 6 7 8 9 10 P2 000 - 255
+
+        N L P1 ;                       : Contest version is ignored the P1 command.
+
+Answer 1 2 3 4 5 6 7 8 9 10            Allways set to "0."
+
+        N L P1 P2 P2 P2 ;
+
+NR      Noise Reduction Status
+
+Set     1 2 3 4 5 6 7 8 9 10 P1 0: Main Band (VFO-A) Receiver
+Read
+        N R P1 P2 ;                    1: Sub Band (VFO-B) Receiver
+
+        1 2 3 4 5 6 7 8 9 10 P2 0: Noise Reduction "OFF"
+                                       1: Noise Reduction "ON"
+        N R P1 ;
+
+Answer 1 2 3 4 5 6 7 8 9 10
+
+        N R P1 P2 ;
+
+OI      Sub Band (VFO-B) Status
+Set
+        1 2 3 4 5 6 7 8 9 10 P1 Current Memory Channel                      P2 VFO-B Frequency (Hz)
+Read
+                                       P3 Clarifier Direction +: Plus Shift, --: Minus Shift
+Answer
+        1 2 3 4 5 6 7 8 9 10 P4 Crarifier Offset: 0000 - 9999 (Hz)
+                                       P5 0: RX CLAR "OFF" 1: RX CLAR "ON"
+        OI ;
+                                       P6 0: TX CLAR "OFF" 1: TX CLAR "ON"
+
+        1 2 3 4 5 6 7 8 9 10 P7 MODE 1: LSB 2: USB 3: CW 4: FM 5: AM 6: FSK (RTTY-LSB)
+
+        O I P1 P1 P1 P2 P2 P2 P2 P2               7: CW-R 8: PKT-L 9: FSK-R (RTTY-USB)                                A: PKT-FM
+
+        11 12 13 14 15 16 17 18 19 20             B: FM-N C: PKT-U D: AM-N
+
+                                       P8 0: VFO      1: Memory
+        P2 P2 P2 P3 P4 P4 P4 P4 P5 P6 P9 0: CTCSS "OFF" 1: CTCSS ENC/DEC 2: CTCSS ENC
+
+        21 22 23 24 25 26 27 28 29 30 P10: Tone Number (See Table 1)
+
+        P7 P8 P9 P10 P10 P11 ;         P11 0: Simplex 1: Plus Shift   2: Minus Shift
+
+OS      Repeater Shift
+
+Set     1 2 3 4 5 6 7 8 9 10 P1 0: Main Band (VFO-A) Receiver
+
+        O S P1 P2 ;                    1: Sub Band (VFO-B) Receiver
+
+Read    1 2 3 4 5 6 7 8 9 10 P2 0: Simplex
+                                       1: Plus Shift
+        O S P1 ;
+                                       2: Minus Shift
+
+Answer 1 2 3 4 5 6 7 8 9 10 : FM mode only
+
+        O S P1 P2 ;
+
+PA      IPO Status
+
+Set     1 2 3 4 5 6 7 8 9 10 P1 0: Main Band (VFO-A) Receiver
+Read
+        P A P1 P2 ;                    1: Sub Band (VFO-B) Receiver
+
+        1 2 3 4 5 6 7 8 9 10 P2 0: IPO "ON" (Pre-Amp Disable)
+                                       1: IPO "OFF" (Pre-Amp Enable)
+        P A P1 ;
+
+Answer 1 2 3 4 5 6 7 8 9 10
+
+        P A P1 P2 ;
+
+PB      Voice Memory Status
+
+Set     1 2 3 4 5 6 7 8 9 10 P1 0: Stop
+
+Read    P B P1 ;                       1: Voice Message "1" Playback
+                                       2: Voice Message "2" Playback
+        1 2 3 4 5 6 7 8 9 10           3: Voice Message "3" Playback
+                                       4: Voice Message "4" Playback
+        PB ;
+
+Answer 1 2 3 4 5 6 7 8 9 10            5: Voice Message "5" Playback
+
+        P B P1 ;
+
+Page 7                                                               FTDX9000 OPERATING MANUAL
+      CAT (COMPUTER AIDED TRANSCEIVER) OPERATION
+
+                                  CONTROL COMMAND TABLES
+
+PC    TX Power Level
+
+Set   1 2 3 4 5 6 7 8 9 10 P1 000 - 255
+
+      P C P1 P1 P1 ;
+
+Read  1 2 3 4 5 6 7 8 9 10
+
+      PC ;
+
+Answer 1 2 3 4 5 6 7 8 9 10
+
+      P C P1 P1 P1 ;
+
+PL    RF Speech Processor Level
+
+Set   1 2 3 4 5 6 7 8 9 10 P1 000 - 255
+
+      P L P1 P1 P1 ;
+
+Read  1 2 3 4 5 6 7 8 9 10
+
+      PL ;
+
+Answer 1 2 3 4 5 6 7 8 9 10
+
+      P L P1 P1 P1 ;
+
+PR    RF Speech Processor Status
+
+Set   1 2 3 4 5 6 7 8 9 10 P1 0: RF Speech Processor "OFF"
+
+      P R P1 ;                    1: RF Speech Processor "ON"
+
+Read  1 2 3 4 5 6 7 8 9 10
+
+      PR ;
+
+Answer 1 2 3 4 5 6 7 8 9 10
+
+      P R P1 ;
+
+QI    QMB Store
+Set
+       1 2 3 4 5 6 7 8 9 10
+Read
+      QI ;
+
+       1 2 3 4 5 6 7 8 9 10
+
+Answer 1 2 3 4 5 6 7 8 9 10
+
+QR    QMB Recall
+Set
+       1 2 3 4 5 6 7 8 9 10
+Read
+      QR ;
+
+       1 2 3 4 5 6 7 8 9 10
+
+Answer 1 2 3 4 5 6 7 8 9 10
+
+RC    RX Clarifier Offset Clear
+Set
+       1 2 3 4 5 6 7 8 9 10
+Read
+       RC ;
+
+       1 2 3 4 5 6 7 8 9 10
+
+Answer 1 2 3 4 5 6 7 8 9 10
+
+RD    RX Clarifier Minus Offset
+Set    1 2 3 4 5 6 7 8 9 10 P1 0000 - 9999 (Hz)
+       R D P1 P1 P1 P1 ;
+Read
+       1 2 3 4 5 6 7 8 9 10
+
+Answer 1 2 3 4 5 6 7 8 9 10
+
+RG    RF Gain
+
+Set   1 2 3 4 5 6 7 8 9 10 P1 0: Main Band (VFO-A) Receiver
+Read
+      R G P1 P2 P2 P2 ;           1: Sub Band (VFO-B) Receiver
+
+      1 2 3 4 5 6 7 8 9 10 P2 000 - 255
+
+      R G P1 ;                    : Contest version is ignored the P1 command.
+
+Answer 1 2 3 4 5 6 7 8 9 10       Allways set to "0."
+
+      R G P1 P2 P2 P2 ;
+
+RL    Noise Reduction Level
+
+Set   1 2 3 4 5 6 7 8 9 10 P1 0: Main Band (VFO-A) Receiver
+Read
+      R L P1 P2 P2 ;              1: Sub Band (VFO-B) Receiver
+
+      1 2 3 4 5 6 7 8 9 10 P2 01 - 15
+
+      R L P1 ;                    : Contest version is ignored the P1 command.
+
+Answer 1 2 3 4 5 6 7 8 9 10       Allways set to "0."
+
+      R L P1 P2 P2 ;
+
+FTDX9000 OPERATING MANUAL                                                       Page 8
+CAT (COMPUTER AIDED TRANSCEIVER) OPERATION
+
+RT      RX Clarifier Status        CONTROL COMMAND TABLES
+
+Set     123456                    7 8 9 10 P1 0: RX Clarifier "OFF"
+                                                                   1: RX Clarifier "ON"
+        R T P1 ;
+                                  7 8 9 10
+Read    123456
+                                  7 8 9 10
+        RT ;
+                                  7 8 9 10 P1 0000 - 9999 (Hz)
+Answer 1 2 3 4 5 6                ;
+                                  7 8 9 10
+        R T P1 ;
+
+RU      RX Clarifier Plus Offset
+Set
+         123456
+Read
+         R U P1 P1 P1 P1
+
+         123456
+
+Answer 1 2 3 4 5 6 7 8 9 10
+
+SC      SCAN Status
+
+Set     1 2 3 4 5 6 7 8 9 10 P1 0: Scan "OFF"
+Read
+        S C P1 ;                  1: Scan "ON" (Upward)
+                                  2: Scan "ON" (Downward)
+        1 2 3 4 5 6 7 8 9 10
+
+        SC ;
+
+Answer 1 2 3 4 5 6 7 8 9 10
+
+        S C P1 ;
+
+SD      CW Break-in Delay Time
+
+Set     1 2 3 4 5 6 7 8 9 10 P1 0000: Full Break-in
+
+        S D P1 P1 P1 P1 ;         0001 - 5000 mS
+
+Read    1 2 3 4 5 6 7 8 9 10
+
+        SD ;
+
+Answer 1 2 3 4 5 6 7 8 9 10
+
+        S D P1 P1 P1 P1 ;
+
+SH      WIDTH Status
+
+Set     1 2 3 4 5 6 7 8 9 10 P1 0: Main Band (VFO-A) Receiver
+Read
+        S H P1 P2 P2 ;            1: Sub Band (VFO-B) Receiver
+
+        1 2 3 4 5 6 7 8 9 10 P2 00 (Counter Clockwise) - 31 (Clockwise), 16 (Center)
+
+        S H P1 ;                  : Contest version is ignored the P1 command.
+
+Answer 1 2 3 4 5 6 7 8 9 10       Allways set to "0."
+
+        S H P1 P2 P2 ;
+
+SM      S-meter Reading
+
+Set     1 2 3 4 5 6 7 8 9 10 P1 0: Main Band (VFO-A) S-meter
+Read                                                                                  1: Sub Band (VFO-B) S-meter
+
+        1 2 3 4 5 6 7 8 9 10 P2 000 - 255
+
+        S M P1 ;
+
+Answer 1 2 3 4 5 6 7 8 9 10
+
+        S M P1 P2 P2 P2 ;
+
+SQ      Squelch Level
+
+Set     1 2 3 4 5 6 7 8 9 10 P1 0: Main Band (VFO-A) Receiver
+Read
+        S Q P1 P2 P2 P2 ;         1: Sub Band (VFO-B) Receiver
+
+        1 2 3 4 5 6 7 8 9 10 P2 000 - 255
+
+        S Q P1 ;                  : Contest version is ignored the P1 command.
+
+Answer 1 2 3 4 5 6 7 8 9 10       Allways set to "0."
+
+        S Q P1 P2 P2 P2 ;
+
+TX      TX Status
+
+Set     1 2 3 4 5 6 7 8 9 10 P1 (Set)                  P1 (Answer)
+
+Read    T X P1 ;                  0: CAT TX "OFF"      0: RADIO TX "OFF" CAT TX "OFF"
+                                  1: CAT TX "ON"       1: RADIO TX "OFF" CAT TX "ON"
+        1 2 3 4 5 6 7 8 9 10                           2: RADIO TX "ON" CAT TX "OFF"
+                                                       RADIO TX have Priority
+        TX ;
+
+Answer 1 2 3 4 5 6 7 8 9 10
+
+        T X P1 ;
+
+UL      PLL Unlock Status
+
+Set     1 2 3 4 5 6 7 8 9 10 P1 0: PLL "Lock"
+
+                                  1: PLL "Unlock"
+
+Read    1 2 3 4 5 6 7 8 9 10
+
+        UL ;
+
+Answer 1 2 3 4 5 6 7 8 9 10
+
+        U L P1 ;
+
+Page 9                                                     FTDX9000 OPERATING MANUAL
+      CAT (COMPUTER AIDED TRANSCEIVER) OPERATION
+
+UP    Microphone "UP" Button   CONTROL COMMAND TABLES
+Set
+       123456                 7 8 9 10
+Read                          7 8 9 10
+       UP ;
+
+       123456
+
+Answer 1 2 3 4 5 6 7 8 9 10
+
+VD    VOX Delay Time
+
+Set   1 2 3 4 5 6 7 8 9 10 P1 0000 - 5000 mS (20 mS multiples)
+
+      V D P1 P1 P1 P1 ;
+
+Read  1 2 3 4 5 6 7 8 9 10
+
+      VD ;
+
+Answer 1 2 3 4 5 6 7 8 9 10
+
+      V D P1 P1 P1 P1 ;
+
+VG    VOX Gain
+
+Set   1 2 3 4 5 6 7 8 9 10 P1 000 - 255
+
+      V G P1 P1 P1 ;
+
+Read  1 2 3 4 5 6 7 8 9 10
+
+      VG ;
+
+Answer 1 2 3 4 5 6 7 8 9 10
+
+      V G P1 P1 P1 ;
+
+VX    VOX Status
+
+Set   1 2 3 4 5 6 7 8 9 10 P1 0: VOX "OFF"
+
+      V X P1 ;                1: VOX "ON"
+
+Read  1 2 3 4 5 6 7 8 9 10
+
+      VX ;
+
+Answer 1 2 3 4 5 6 7 8 9 10
+
+      V X P1 ;
+
+XT    TX Clarifier Status
+
+Set   1 2 3 4 5 6 7 8 9 10 P1 0: TX Clarifier "OFF"
+
+      X T P1 ;                1: TX Clarifier "ON"
+
+Read  1 2 3 4 5 6 7 8 9 10
+
+      XT ;
+
+Answer 1 2 3 4 5 6 7 8 9 10
+
+      X T P1 ;
+
+FTDX9000 OPERATING MANUAL                                       Page 10
+Copyright 2005                                                  EH010H120
+VERTEX STANDARD CO., LTD.
+All rights reserved        FTDX9000 OPERATING MANUAL
+
+No portion of this manual
+may be reproduced without
+the permission of
+VERTEX STANDARD CO., LTD.
+
+Printed in Japan.
+
+0506i-BY
+
